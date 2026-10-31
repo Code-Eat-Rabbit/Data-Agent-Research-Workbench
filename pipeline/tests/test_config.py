@@ -48,3 +48,38 @@ def test_load_sources_enabled(tmp_path):
 def test_load_sources_missing_section(tmp_path):
     with pytest.raises(ConfigError, match="sources"):
         load_sources(_write(tmp_path, "sources.yaml", "{}\n"))
+
+
+def test_load_topics_categories_not_list(tmp_path):
+    bad = TOPICS_YAML.replace(
+        "categories: [cs.DB, cs.AI, cs.CL, cs.LG, cs.SE]", "categories: cs.DB")
+    with pytest.raises(ConfigError, match="categories"):
+        load_topics(_write(tmp_path, "topics.yaml", bad))
+
+
+def test_load_topics_keyword_not_mapping(tmp_path):
+    bad = TOPICS_YAML.replace("  - {term: 数据分析, w: 3}", "  - 数据分析")
+    with pytest.raises(ConfigError, match="关键词条目"):
+        load_topics(_write(tmp_path, "topics.yaml", bad))
+
+
+def test_load_topics_filter_min_weight_type(tmp_path):
+    bad = TOPICS_YAML.replace("filter_min_weight: 4", "filter_min_weight: high")
+    with pytest.raises(ConfigError, match="filter_min_weight"):
+        load_topics(_write(tmp_path, "topics.yaml", bad))
+
+
+def test_load_topics_bool_weight_rejected(tmp_path):
+    bad = TOPICS_YAML.replace("  - {term: 数据分析, w: 3}", "  - {term: 数据分析, w: true}")
+    with pytest.raises(ConfigError, match="关键词条目"):
+        load_topics(_write(tmp_path, "topics.yaml", bad))
+
+
+def test_load_topics_missing_file(tmp_path):
+    with pytest.raises(ConfigError, match="文件不存在"):
+        load_topics(tmp_path / "nope.yaml")
+
+
+def test_load_sources_entry_not_mapping(tmp_path):
+    with pytest.raises(ConfigError, match="应为映射"):
+        load_sources(_write(tmp_path, "sources.yaml", "sources:\n  arxiv: true\n"))
