@@ -1,0 +1,114 @@
+"""分层 digest 渲染：高分展开 / 中分表格 / 低分折叠 / 尾部待沉淀清单。"""
+
+from dataclasses import dataclass
+
+from .enrich import DeepDive, Stage1
+from .sources.base import Item
+
+MID_FLOOR = 6
+
+
+@dataclass
+class EntryView:
+    item: Item
+    stage1: Stage1 | None
+    dive: DeepDive | None
+    pdf_path: str | None
+
+
+def _fmt_setup(setup: dict) -> str:
+    return "；".join(f"{k}: {v}" for k, v in setup.items()) if setup else "—"
+
+
+def _val(text: str) -> str:
+    return text if text else "—"
+
+
+def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
+                  note: str | None = None) -> str:
+    high = [v for v in views if v.stage1 and v.stage1.score >= deep_threshold]
+    mid = [v for v in views if v.stage1 and MID_FLOOR <= v.stage1.score < deep_threshold]
+    low = [v for v in views if not v.stage1 or v.stage1.score < MID_FLOOR]
+
+    lines = [f"# arXiv 日报 · {date_str}", ""]
+    lines.append(f"- 收录 {len(views)} 篇：高分 {len(high)} / 中分 {len(mid)} / 低分 {len(low)}")
+    if note:
+        lines.append(f"- **注意**：{note}")
+    lines.append("")
+
+    lines.append(f"## 高分深挖区（score ≥ {deep_threshold}）")
+    lines.append("")
+    if not high:
+        lines.append("（今日无高分篇）")
+        lines.append("")
+    for v in sorted(high, key=lambda v: -v.stage1.score):
+        s1, it = v.stage1, v.item
+        lines.append(f"### [{s1.score}] {it.title}")
+        authors = ", ".join(it.authors[:6]) + (" 等" if len(it.authors) > 6 else "")
+        lines.append(f"**作者**：{authors} · **链接**：{it.url} · "
+                     f"**PDF**：{v.pdf_path or '未落盘'} · **版本**：{it.version or '—'}")
+        lines.append("")
+        lines.append(f"**速览**：{_val(s1.tldr)}")
+        lines.append("")
+        lines.append(f"- **问题**：{_val(s1.problem)}")
+        lines.append(f"- **方法**：{_val(s1.method)}")
+        lines.append(f"- **结论**：{_val(s1.conclusion)}")
+        lines.append("")
+        if v.dive:
+            d = v.dive
+            head = "深挖全文" if d.fulltext else "深挖全文（无 HTML 全文，基于摘要）"
+            lines.append(f"<details><summary>{head}</summary>")
+            lines.append("")
+            lines.append(f"- **问题定义**：{_val(d.problem_definition)}")
+            lines.append(f"- **方法管线**：{_val(d.method_pipeline)}")
+            lines.append(f"- **关键技术**：{'；'.join(d.key_techniques) or '—'}")
+            lines.append(f"- **实验设置**：{_fmt_setup(d.experiment_setup)}")
+            lines.append(f"- **代码/工件**：{'；'.join(d.code_links) or '—'}")
+            lines.append(f"- **复现要点（含隐含假设）**：{_val(d.assumptions_and_reproduction)}")
+            lines.append(f"- **局限**：{_val(d.limitations)}")
+            lines.append(f"- **与相关工作的差异**：{_val(d.related_differences)}")
+            lines.append("")
+            lines.append("</details>")
+        else:
+            lines.append("（深挖降级：仅速览）")
+        lines.append("")
+
+    lines.append(f"## 中分速览区（{MID_FLOOR} – {deep_threshold - 1}）")
+    lines.append("")
+    lines.append("| 分数 | 标题 | 问题 | 方法 | 结论 | 关键细节 |")
+    lines.append("|---|---|---|---|---|---|")
+    for v in sorted(mid, key=lambda v: -v.stage1.score):
+        s1 = v.stage1
+        title = f"[{v.item.title}]({v.item.url})"
+        lines.append(f"| {s1.score} | {title} | {_val(s1.problem)} | {_val(s1.method)} "
+                     f"| {_val(s1.conclusion)} | {_val(s1.details)} |")
+    lines.append("")
+
+    lines.append(f"## 低分区（< {MID_FLOOR}）")
+    lines.append("")
+    if not low:
+        lines.append("（今日无低分篇）")
+        lines.append("")
+    for v in low:
+        if v.stage1:
+            lines.append(f"### [{v.stage1.score}] {v.item.title}")
+            lines.append(f"**速览**：{_val(v.stage1.tldr)} · **链接**：{v.item.url}")
+        else:
+            lines.append(f"### [未增强] {v.item.title}")
+            lines.append(f"**链接**：{v.item.url}")
+        lines.append("")
+        lines.append("<details><summary>摘要原文</summary>")
+        lines.append("")
+        lines.append(v.item.abstract)
+        lines.append("")
+        lines.append("</details>")
+        lines.append("")
+
+    lines.append("## 待沉淀清单")
+    lines.append("")
+    if not high:
+        lines.append("（无高分篇）")
+    for v in high:
+        lines.append(f"- {v.item.id} — {v.item.title}")
+    lines.append("")
+    return "\n".join(lines)
