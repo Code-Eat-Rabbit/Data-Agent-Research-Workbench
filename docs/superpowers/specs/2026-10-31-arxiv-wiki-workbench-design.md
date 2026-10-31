@@ -127,9 +127,10 @@ content                         # 全文（可空；公众号文章天然有全�
 
 ### 5.5 state 账本
 
-`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
+`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status, zotero_status}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
 
 - status: `digested`（已入 digest，待沉淀）→ `ingested`（已建 wiki 页）
+- zotero_status: `pending`（ingest 已完成但 Zotero 归档失败，挂账待补）→ `ok`（归档成功）；ingest 前无此字段
 - 去重主键；**幂等保证**：重跑同一天，已 digested 的条目跳过，不重复调 LLM
 - Claude ingest 完成后将对应行 status 翻为 `ingested`（此操作写进 CLAUDE.md 规程）
 
@@ -180,8 +181,8 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 3. **页面模板**：
    - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[] / concepts[[]]` + `zotero_item_key` / `citekey`（ingest 时经 Zotero MCP 回填，见规程第 4 条）；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / 与相关工作的差异 / 局限 / 链接。**页面是节选整理而非全文收录**（"数月后 5 分钟恢复理解"的知识卡，典型一两屏）：全文活在原文链接，深挖原始结果在 raw/，PDF 归档在 Zotero；重点论文可在 ingest 时按需补读全文、加厚方法节，深度按篇可调，形态始终是提炼
    - concept 页 frontmatter：`type / title / created`；正文：定义、当前认识、关键论文（`[[…]]`）、开放问题
-4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于深挖结果写 paper 页（按需补读全文）→ 创建/更新 concept 页并织入双链 → **经本机 Zotero MCP 按 arXiv id 将论文（含 PDF）加入指定 collection（初始名 `Data Agent`，配置写在 CLAUDE.md），回填 frontmatter `zotero_item_key`/`citekey`；MCP 不可用时跳过该步并在 log.md 标注，不阻塞 ingest** → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
-5. **会话提醒（硬性指令）**：每次开会话检查 `raw/daily/` 最新文件与账本待沉淀数，主动提醒"N 篇待沉淀"
+4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于深挖结果写 paper 页（按需补读全文）→ 创建/更新 concept 页并织入双链 → **经本机 Zotero MCP 按 arXiv id 将论文（含 PDF）加入指定 collection（初始名 `Data Agent`，配置写在 CLAUDE.md），回填 frontmatter `zotero_item_key`/`citekey`；失败（如 Zotero 未启动）时跳过该篇并挂账 `zotero_status=pending`、log.md 标注，不阻塞 ingest，留待下次会话批量补做** → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
+5. **会话提醒（硬性指令）**：每次开会话检查两件事并主动报告："N 篇待沉淀"（账本 `status=digested`）；"M 篇待归档 Zotero"（账本 `zotero_status=pending`）。待归档项当初 ingest 时已获确认，**批量补归档无需逐篇再问**，报告后直接执行，成功翻 `ok`；再次失败则保持 pending 下次继续
 6. **lint 规程**：悬空双链检查、index.md 与实际文件一致性、frontmatter 完整性、log.md 前缀可 grep；ingest 时顺带或每月一次
 7. **commit 约定**：`daily: YYYY-MM-DD digest` / `wiki: ingest {id}`
 
@@ -240,4 +241,4 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 3. 开新会话时 Claude 依据 CLAUDE.md 主动报出待沉淀数量
 4. ingest 一篇高分论文：paper 页 + concept 双链 + index/log 更新 + 账本翻状态，全链路完成
 5. lint 无悬空链接、index 与文件一致
-6. ingest 一篇论文后，Zotero 指定 collection 出现该条目（含 PDF）且 paper 页记有 `zotero_item_key`；Zotero MCP 缺席时 ingest 仍完成并留降级标注
+6. ingest 一篇论文后，Zotero 指定 collection 出现该条目（含 PDF）且 paper 页记有 `zotero_item_key`；Zotero MCP 缺席时 ingest 仍完成、账本挂 `zotero_status=pending`，**下次会话被提醒并批量补归档成功**
