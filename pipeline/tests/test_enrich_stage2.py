@@ -88,3 +88,11 @@ def test_deep_dive_llm_failure_returns_empty_dive():
             raise ValueError("bad json twice")
     dive = deep_dive(Boom(), _item(), "全文")
     assert dive.method_pipeline == "" and dive.fulltext is True
+
+
+def test_deep_dive_non_dict_llm_return_degrades():
+    class ListLLM:
+        def chat_json(self, system, user):
+            return []
+    dive = deep_dive(ListLLM(), _item(), "全文")
+    assert dive.method_pipeline == "" and dive.fulltext is True

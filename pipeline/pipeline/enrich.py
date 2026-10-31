@@ -173,6 +173,9 @@ def deep_dive(llm: DeepSeekClient, item: Item, fulltext: str | None) -> DeepDive
     except (ValueError, LLMUnavailable, httpx.HTTPError):
         log.exception("stage2 深挖失败 %s，降级为仅速览", item.id)
         return DeepDive(fulltext=bool(fulltext))
+    if not isinstance(obj, dict):
+        log.warning("stage2 返回非对象 JSON，降级为空深挖 %s", item.id)
+        return DeepDive(fulltext=bool(fulltext))
     return DeepDive(
         problem_definition=obj.get("problem_definition", ""),
         method_pipeline=obj.get("method_pipeline", ""),
