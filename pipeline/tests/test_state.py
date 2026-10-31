@@ -35,3 +35,23 @@ def test_append_creates_parent_dirs(tmp_path):
     ledger = tmp_path / "raw/arxiv/index.jsonl"
     append_records(ledger, [{"id": "x", "status": "digested"}])
     assert ledger.exists()
+
+
+def test_load_ledger_skips_corrupt_lines(tmp_path, caplog):
+    p = tmp_path / "index.jsonl"
+    p.write_text('{"id": "a", "status": "digested"}\nnot json\n\nmissing-id-line-json\n{"id": "b"}\n',
+                 encoding="utf-8")
+    ledger = load_ledger(p)
+    assert set(ledger) == {"a", "b"}
+    assert any("坏行" in r.message for r in caplog.records)
+
+
+def test_append_records_dedupes_within_batch(tmp_path):
+    p = tmp_path / "index.jsonl"
+    fresh = append_records(p, [
+        {"id": "arxiv:1", "status": "digested"},
+        {"id": "arxiv:1", "status": "digested", "score": 9},
+        {"id": "arxiv:2", "status": "digested"},
+    ])
+    assert [r["id"] for r in fresh] == ["arxiv:1", "arxiv:2"]
+    assert len(p.read_text(encoding="utf-8").splitlines()) == 2
