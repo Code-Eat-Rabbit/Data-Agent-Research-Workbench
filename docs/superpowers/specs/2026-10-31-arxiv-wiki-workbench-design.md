@@ -176,7 +176,7 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 1. **目的**：data agent 研究工作台；读 wiki 先读 `wiki/index.md`
 2. **目录地图**：§4 的结构说明与各目录职责
 3. **页面模板**：
-   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[] / concepts[[]]`，预留可选 `zotero_item_key` / `citekey`（Zotero 方向 B 落地时启用，§10.2）；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / 与相关工作的差异 / 局限 / 链接
+   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[] / concepts[[]]`，预留可选 `zotero_item_key` / `citekey`（Zotero 方向 B 落地时启用，§10.2）；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / 与相关工作的差异 / 局限 / 链接。**页面是节选整理而非全文收录**（"数月后 5 分钟恢复理解"的知识卡，典型一两屏）：全文活在原文链接，深挖原始结果在 raw/；重点论文可在 ingest 时按需补读全文、加厚方法节，深度按篇可调，形态始终是提炼
    - concept 页 frontmatter：`type / title / created`；正文：定义、当前认识、关键论文（`[[…]]`）、开放问题
 4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于深挖结果写 paper 页（按需补读全文）→ 创建/更新 concept 页并织入双链 → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
 5. **会话提醒（硬性指令）**：每次开会话检查 `raw/daily/` 最新文件与账本待沉淀数，主动提醒"N 篇待沉淀"
