@@ -23,7 +23,8 @@
 2. 提醒式知识沉淀：Claude Code 作为 wiki 维护者，开会话时检查待沉淀项，确认后 ingest
 3. 数据源可扩展：源适配器架构，后续公众号等新源接入时下游零改动
 4. 分层深度挖掘（映射读论文方法论，见 §5.3）：中分篇三要素理解；高分篇"可重现"级深挖（方法管线/实验设置/代码链接/复现要点），而不止摘要速览
-5. 高分论文全文双归档：PDF 落 `raw/arxiv/pdf/`（本地档案、离线可读、gitignore）+ ingest 时经本机 Zotero MCP 存入指定 collection 供人工精读
+5. 高分论文 PDF 落 `raw/arxiv/pdf/`（本地档案、离线可读、gitignore）；**Zotero 不做系统集成**，重要论文由用户手动入库（本地 PDF 即导入源）
+6. 资料新增与检索闭环：新增 = 每日流水线 + 提醒式 ingest；检索 = index/concepts 固定查询路径（§6 查询规程）
 
 **非目标（明确排除）**
 
@@ -44,7 +45,7 @@
 | wiki 粒度 | 精简两类页面 `papers/` + `concepts/`；entities/comparisons 等需要时再加 |
 | 全文深挖层 | DeepSeek 每日深挖（非 Claude ingest 时）；Claude 只做组织/双链/概念提炼 |
 | 多源扩展 | 源适配器 + 统一 Item 模型；arXiv 是第一个实现 |
-| 全文存档 | 高分 PDF 落 `raw/arxiv/pdf/`（gitignore 本地档案）+ ingest 时经本机 Zotero MCP 入指定 collection；**raw 只存原样内容（速览 digest + PDF），一切提炼归 wiki** |
+| 全文存档 | 高分 PDF 落 `raw/arxiv/pdf/`（gitignore 本地档案）；Zotero 手动维护、不集成；**raw 只存原样内容（速览 digest + PDF），一切提炼归 wiki** |
 | 分层策略 | 低分=摘要可查；中分=问题/方法/结论三要素；高分=可重现级深挖+PDF；映射 Keshav 三遍法 / Andrew Ng 多遍法的渐进投入 |
 
 ## 4. 顶层结构
@@ -130,10 +131,9 @@ content                         # 全文（可空；公众号文章天然有全�
 
 ### 5.5 state 账本
 
-`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status, zotero_status, has_pdf}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
+`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status, has_pdf}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
 
 - status: `digested`（已入 digest，待沉淀）→ `ingested`（已建 wiki 页）
-- zotero_status: `pending`（ingest 已完成但 Zotero 归档失败，挂账待补）→ `ok`（归档成功）；ingest 前无此字段
 - has_pdf：高分/升格篇为 true（PDF 已落 `raw/arxiv/pdf/`）
 - 去重主键；**幂等保证**：重跑同一天，已 digested 的条目跳过，不重复调 LLM
 - Claude ingest 完成后将对应行 status 翻为 `ingested`（此操作写进 CLAUDE.md 规程）
@@ -183,15 +183,14 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 1. **目的**：data agent 研究工作台；读 wiki 先读 `wiki/index.md`
 2. **目录地图**：§4 的结构说明与各目录职责
 3. **页面模板**：
-   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[]（指向 digest 与本地 PDF 路径）/ concepts[[]]` + `zotero_item_key` / `citekey`（ingest 时经 Zotero MCP 回填，见规程第 4 条）；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / **复现要点（代码链接、数据集、隐含假设）** / 与相关工作的差异 / 局限 / 链接。**页面是节选整理而非全文收录**（"数月后 5 分钟恢复理解"的知识卡，典型一两屏）：全文活在本地 PDF 与原文链接，深挖原始产出在 digest 存档；重点论文可在 ingest 时**读本地 PDF** 加厚方法节，深度按篇可调，形态始终是提炼
+   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[]（指向 digest 与本地 PDF 路径）/ concepts[[]]`；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / **复现要点（代码链接、数据集、隐含假设）** / 与相关工作的差异 / 局限 / 链接。**页面是节选整理而非全文收录**（"数月后 5 分钟恢复理解"的知识卡，典型一两屏）：全文活在本地 PDF 与原文链接，深挖原始产出在 digest 存档；重点论文可在 ingest 时**读本地 PDF** 加厚方法节，深度按篇可调，形态始终是提炼
    - concept 页 frontmatter：`type / title / created`；正文：定义、当前认识、关键论文（`[[…]]`）、开放问题
-4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于 digest 中深挖产出写 paper 页（按需读本地 PDF `raw/arxiv/pdf/`，离线可用）→ 创建/更新 concept 页并织入双链 → **经本机 Zotero MCP 按 arXiv id 将论文（含 PDF）加入指定 collection（初始名 `Data Agent`，配置写在 CLAUDE.md），回填 frontmatter `zotero_item_key`/`citekey`；失败（如 Zotero 未启动）时跳过该篇并挂账 `zotero_status=pending`、log.md 标注，不阻塞 ingest，留待下次会话批量补做** → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
-5. **会话提醒（硬性指令）**：每次开会话检查两件事并主动报告："N 篇待沉淀"（账本 `status=digested`）；"M 篇待归档 Zotero"（账本 `zotero_status=pending`）。待归档项当初 ingest 时已获确认，**批量补归档无需逐篇再问**，报告后直接执行，成功翻 `ok`；再次失败则保持 pending 下次继续
-6. **升格通道**：digest 中任一中分篇可当场升格——用户指定 → Claude 按 §5.3 第二段标准现场抓全文深挖 + 下载 PDF 入 `raw/arxiv/pdf/` → 建 paper 页 + Zotero 归档 → 账本更新 score 覆盖、`has_pdf=true`。中分不是死档
-7. **lint 规程**：悬空双链检查、index.md 与实际文件一致性、frontmatter 完整性、log.md 前缀可 grep；ingest 时顺带或每月一次
-8. **commit 约定**：`daily: YYYY-MM-DD digest` / `wiki: ingest {id}`
-
-**前置依赖（Zotero 归档步骤）**：Zotero 桌面 + 一个本机 Zotero MCP server 已在 Claude Code 配置。实现计划须将其列为前置任务（当前会话未配置任何 Zotero MCP）。该依赖缺席时仅降级（跳过归档），不影响其余功能。
+4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于 digest 中深挖产出写 paper 页（按需读本地 PDF `raw/arxiv/pdf/`，离线可用）→ 创建/更新 concept 页并织入双链 → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
+5. **查询规程（检索闭环入口）**：回答研究问题走固定路径——先读 `index.md` 定位 → 相关 concept 页（跨论文认识）与 paper 页（单篇细节）→ 仍不够时回溯 `raw/daily/` digest 或本地 PDF 原文；不全局扫目录
+6. **会话提醒（硬性指令）**：每次开会话检查账本 `status=digested` 数量，主动报告"N 篇待沉淀"
+7. **升格通道**：digest 中任一中分篇可当场升格——用户指定 → Claude 按 §5.3 第二段标准现场抓全文深挖 + 下载 PDF 入 `raw/arxiv/pdf/` → 建 paper 页 → 账本更新 score 覆盖、`has_pdf=true`。中分不是死档
+8. **lint 规程**：悬空双链检查、index.md 与实际文件一致性、frontmatter 完整性、log.md 前缀可 grep；ingest 时顺带或每月一次
+9. **commit 约定**：`daily: YYYY-MM-DD digest` / `wiki: ingest {id}`
 
 ## 7. 错误处理与降级
 
@@ -228,16 +227,16 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 3. digest 自动多出"今日公众号"一节（digest.py 合并逻辑源无关）
 4. CLAUDE.md 增加沉淀路由：article → 新页面类型（如 `wiki/articles/`），schema 预留该扩展点但不预建
 
-### 10.2 Zotero
+### 10.2 Zotero（本期不集成，用户手动维护）
 
-- **方向 B（已纳入本期，见 §6 规程第 4 条）**：ingest 时经本机 Zotero MCP 归档论文（含 PDF）到指定 collection。写入时点定在 ingest 而非每日深挖，原因：MCP 是 Claude Code 的能力、脚本不可用；经确认才入库保持 Zotero 库卫生；arXiv 按 id+版本可重抓，零天存档无必要
-- **方向 A（扩展点）：Zotero 作为数据源** —— Better BibTeX 把指定 collection 自动导出为 JSON 至固定路径，`sources/zotero.py` 读取并归一为 Item，走既有流水线（与公众号接入同构）
+- 重要论文由用户手动添加进 Zotero，导入源即 `raw/arxiv/pdf/` 的本地 PDF
+- 若未来要自动化，两条路径仍成立：**归档自动化**（ingest 时经本机 Zotero MCP 按 arXiv id 入指定 collection，frontmatter 回填 `zotero_item_key`/`citekey`）；**作为数据源**（Better BibTeX 自动导出 → `sources/zotero.py` 适配器，与公众号接入同构）
 
 ## 11. 安全注意
 
 - `.env` 已含明文 DeepSeek key 且存在了一段时间：**建议用户尽快在 DeepSeek 平台轮换该 key**
 - `.gitignore` 必须在首次 commit 前就位，确保 `.env` 永不入库
-- `raw/arxiv/pdf/` 在 `.gitignore` 中：PDF 二进制不入 git（git 只管文本），本地 + Zotero 双份即备份
+- `raw/arxiv/pdf/` 在 `.gitignore` 中：PDF 二进制不入 git（git 只管文本）；本地为唯一自动副本，备份依赖手动入库 Zotero 或系统级备份（如 Time Machine）
 - 流水线日志不得打印完整 key
 
 ## 12. 验收标准
@@ -247,4 +246,4 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 3. 开新会话时 Claude 依据 CLAUDE.md 主动报出待沉淀数量
 4. ingest 一篇高分论文：paper 页 + concept 双链 + index/log 更新 + 账本翻状态，全链路完成
 5. lint 无悬空链接、index 与文件一致
-6. ingest 一篇论文后，Zotero 指定 collection 出现该条目（含 PDF）且 paper 页记有 `zotero_item_key`；Zotero MCP 缺席时 ingest 仍完成、账本挂 `zotero_status=pending`，**下次会话被提醒并批量补归档成功**
+6. **检索闭环**：就任一已沉淀主题提问（如"text-to-SQL 近期进展"），Claude 按 §6 查询规程经 index → concept 页 → paper 页给出带双链的回答，不全局扫目录
