@@ -18,7 +18,7 @@
     <string>pipeline</string>
     <string>run</string>
   </array>
-  <key>StartCalendarTime</key>
+  <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
     <integer>10</integer>
