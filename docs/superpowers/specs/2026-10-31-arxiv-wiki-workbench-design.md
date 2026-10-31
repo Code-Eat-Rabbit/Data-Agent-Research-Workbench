@@ -104,7 +104,7 @@ content                         # 全文（可空；公众号文章天然有全�
 ### 5.2 fetch 与 filter
 
 - **fetch**：arXiv API（`export.arxiv.org/api/query`）按分类查询，滑动窗口 3 天（默认，可配），礼貌限速 3 req/s。不在 API query 里拼关键词（脆弱），分类全集拉回后本地过滤。
-- **filter**：对 title+abstract 做关键词加权匹配（topics.yaml 定义关键词与权重，可按源覆盖），过阈值者进入候选（预期 10–40 篇/天）。
+- **filter**：对 title+abstract 做关键词加权匹配（topics.yaml 定义关键词与权重，可按源覆盖），权重和 ≥ `filter_min_weight` 者进入候选（预期 10–40 篇/天）。
 
 ### 5.3 enrich（两段式，全部 DeepSeek）
 
@@ -123,7 +123,7 @@ content                         # 全文（可空；公众号文章天然有全�
 
 ### 5.5 state 账本
 
-`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status}`：
+`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
 
 - status: `digested`（已入 digest，待沉淀）→ `ingested`（已建 wiki 页）
 - 去重主键；**幂等保证**：重跑同一天，已 digested 的条目跳过，不重复调 LLM
@@ -153,7 +153,9 @@ keywords:
   - {term: data cleaning, w: 3}
   - {term: data discovery, w: 3}
   - {term: table reasoning, w: 4}
-  - {term: text-to-data / 数据分析, w: 3}
+  - {term: text-to-data, w: 3}
+  - {term: 数据分析, w: 3}
+filter_min_weight: 4        # 关键词权重和低于此值不进入候选
 deep_dive_threshold: 8
 window_days: 3
 ```
