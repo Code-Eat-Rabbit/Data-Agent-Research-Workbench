@@ -1,0 +1,17 @@
+categories: [cs.DB, cs.AI, cs.CL, cs.LG, cs.SE]
+keywords:
+  - {term: text-to-SQL, w: 5}
+  - {term: NL2SQL, w: 5}
+  - {term: data agent, w: 5}
+  - {term: data science agent, w: 4}
+  - {term: LLM agent, w: 3}
+  - {term: agent benchmark, w: 3}
+  - {term: semantic layer, w: 4}
+  - {term: data cleaning, w: 3}
+  - {term: data discovery, w: 3}
+  - {term: table reasoning, w: 4}
+  - {term: text-to-data, w: 3}
+  - {term: 数据分析, w: 3}
+filter_min_weight: 4        # 关键词权重和低于此值不进入候选
+deep_dive_threshold: 8
+window_days: 3
