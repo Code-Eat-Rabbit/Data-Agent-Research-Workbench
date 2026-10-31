@@ -106,3 +106,12 @@ def test_run_day_deep_dive_failure_keeps_tldr(tmp_repo, monkeypatch):
     ledger = load_ledger(tmp_repo / "raw/arxiv/index.jsonl")
     assert ledger["arxiv:2610.00001"]["score"] == 9
     assert ledger["arxiv:2610.00001"]["has_pdf"] is True
+
+
+def test_run_day_does_not_clobber_existing_digest(tmp_repo, monkeypatch):
+    _patch(monkeypatch)
+    sentinel = tmp_repo / "raw/daily/2026-10-31.md"
+    sentinel.write_text("# 既有 digest 不得被覆盖\n", encoding="utf-8")
+    runner.run_day(tmp_repo, TOPICS, as_of=date(2026, 10, 31))
+    assert "既有 digest 不得被覆盖" in sentinel.read_text(encoding="utf-8")
+    assert len(load_ledger(tmp_repo / "raw/arxiv/index.jsonl")) == 3

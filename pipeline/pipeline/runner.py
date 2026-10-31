@@ -91,9 +91,13 @@ def run_day(repo: Path, topics: Topics, as_of: date | None = None) -> Path:
 
         digest_path = repo / "raw" / "daily" / f"{today.isoformat()}.md"
         digest_path.parent.mkdir(parents=True, exist_ok=True)
-        digest_path.write_text(
-            render_digest(today.isoformat(), views, topics.deep_dive_threshold, note),
-            encoding="utf-8")
+        if digest_path.exists():
+            extra = f"（{len(fresh)} 篇新增未入当日 digest）" if fresh else ""
+            log.info("%s：digest 已存在，跳过重写%s", today, extra)
+        else:
+            digest_path.write_text(
+                render_digest(today.isoformat(), views, topics.deep_dive_threshold, note),
+                encoding="utf-8")
         append_records(ledger_path, records)
         log.info("%s：候选 %d，新增 %d，digest=%s", today, len(candidates), len(fresh), digest_path.name)
         return digest_path
