@@ -16,5 +16,8 @@ __pycache__/
 # 流水线运行日志
 pipeline/logs/
 
+# 论文 PDF 本地档案（二进制不入 git；本地 + Zotero 双份即备份）
+raw/arxiv/pdf/
+
 # macOS
 .DS_Store
