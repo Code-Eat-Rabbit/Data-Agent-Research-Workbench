@@ -109,7 +109,7 @@ content                         # 全文（可空；公众号文章天然有全�
 
 ### 5.2 fetch 与 filter
 
-- **fetch**：arXiv API（`export.arxiv.org/api/query`）按分类查询，滑动窗口 3 天（默认，可配），礼貌限速 3 req/s。不在 API query 里拼关键词（脆弱），分类全集拉回后本地过滤。
+- **fetch**：arXiv API（`export.arxiv.org/api/query`）按分类查询，滑动窗口 3 天（默认，可配），礼貌限速（请求间隔 > 3 秒）。不在 API query 里拼关键词（脆弱），分类全集拉回后本地过滤。
 - **filter**：对 title+abstract 做关键词加权匹配（topics.yaml 定义关键词与权重，可按源覆盖），权重和 ≥ `filter_min_weight` 者进入候选（预期 10–40 篇/天）。
 
 ### 5.3 enrich（分层增强，全部 DeepSeek）
@@ -199,7 +199,7 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 
 | 故障点 | 行为 |
 |---|---|
-| arXiv API 限速/超时 | 3 req/s + 指数退避重试 3 次；彻底失败 → digest 标注"arXiv 源不可用"，3 天窗口次日自动补 |
+| arXiv API 限速/超时 | 请求间隔 > 3s + 指数退避重试 3 次；彻底失败 → digest 标注"arXiv 源不可用"，3 天窗口次日自动补 |
 | 论文无 HTML 全文 | 退化为摘要级深挖，digest 标注"无全文"；不解析 LaTeX |
 | DeepSeek 第一段失败 | digest 退化为纯关键词过滤结果（原文摘要直出，标注"未增强"） |
 | DeepSeek 第二段失败 | 该篇只出速览，不阻塞批次 |
