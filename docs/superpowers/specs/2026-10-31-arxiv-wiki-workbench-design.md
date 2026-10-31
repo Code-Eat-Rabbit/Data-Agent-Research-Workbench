@@ -72,7 +72,7 @@ data-agent-research/
 ├── raw/
 │   ├── daily/YYYY-MM-DD.md      # 每日 digest：分层速览 + 深挖产出存档（人读入口）
 │   └── arxiv/
-│       ├── index.jsonl          # 迷你账本：id/date_seen/score/status/zotero_status/has_pdf
+│       ├── index.jsonl          # 迷你账本：id/date_seen/score/status/has_pdf/version
 │       └── pdf/YYYY-MM/*.pdf    # 完整论文原样，一篇一文件（gitignore，本地档案）
 ├── wiki/
 │   ├── index.md                 # 内容目录（papers + concepts 两张表）
@@ -131,10 +131,11 @@ content                         # 全文（可空；公众号文章天然有全�
 
 ### 5.5 state 账本
 
-`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status, has_pdf}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
+`raw/arxiv/index.jsonl` 追加式，每行 `{id, date_seen, score, status, has_pdf, version}`（模式泛化：每个源自管 `raw/{source}/index.jsonl`）：
 
 - status: `digested`（已入 digest，待沉淀）→ `ingested`（已建 wiki 页）
 - has_pdf：高分/升格篇为 true（PDF 已落 `raw/arxiv/pdf/`）
+- version：抓取时的 arXiv 版本号（如 `v2`），保证证据可复现
 - 去重主键；**幂等保证**：重跑同一天，已 digested 的条目跳过，不重复调 LLM
 - Claude ingest 完成后将对应行 status 翻为 `ingested`（此操作写进 CLAUDE.md 规程）
 
