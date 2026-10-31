@@ -96,3 +96,13 @@ def test_run_day_stage1_failure_degrades(tmp_repo, monkeypatch):
     assert "未增强" in md and "[未增强] high" in md
     ledger = load_ledger(tmp_repo / "raw/arxiv/index.jsonl")
     assert ledger["arxiv:2610.00001"]["score"] is None
+
+
+def test_run_day_deep_dive_failure_keeps_tldr(tmp_repo, monkeypatch):
+    _patch(monkeypatch, dive_ok=False)
+    out = runner.run_day(tmp_repo, TOPICS, as_of=date(2026, 10, 31))
+    md = out.read_text(encoding="utf-8")
+    assert "（深挖降级：仅速览）" in md
+    ledger = load_ledger(tmp_repo / "raw/arxiv/index.jsonl")
+    assert ledger["arxiv:2610.00001"]["score"] == 9
+    assert ledger["arxiv:2610.00001"]["has_pdf"] is True
