@@ -56,3 +56,12 @@ def test_digest_marks_no_fulltext_dive():
     views = [_v(9, dive=DeepDive(fulltext=False))]
     md = render_digest("2026-10-31", views, deep_threshold=8)
     assert "（无 HTML 全文，基于摘要）" in md
+
+
+def test_digest_safe_with_malformed_dive_fields():
+    dive = DeepDive(key_techniques="反思式规划", code_links=None,
+                    experiment_setup=["BIRD", "Spider"], fulltext=True)
+    md = render_digest("2026-10-31", [_v(9, dive=dive)], deep_threshold=8)
+    assert "**关键技术**：反思式规划" in md
+    assert "**代码/工件**：—" in md
+    assert "**实验设置**：—" in md

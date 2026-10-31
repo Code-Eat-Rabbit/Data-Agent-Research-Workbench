@@ -16,8 +16,20 @@ class EntryView:
     pdf_path: str | None
 
 
-def _fmt_setup(setup: dict) -> str:
-    return "；".join(f"{k}: {v}" for k, v in setup.items()) if setup else "—"
+def _join_list(value) -> str:
+    if isinstance(value, str):
+        return value or "—"
+    if isinstance(value, (list, tuple)):
+        return "；".join(str(x) for x in value) or "—"
+    return "—"
+
+
+def _fmt_setup(setup) -> str:
+    if isinstance(setup, dict):
+        return "；".join(f"{k}: {v}" for k, v in setup.items()) or "—"
+    if isinstance(setup, str):
+        return setup or "—"
+    return "—"
 
 
 def _val(text: str) -> str:
@@ -61,9 +73,9 @@ def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
             lines.append("")
             lines.append(f"- **问题定义**：{_val(d.problem_definition)}")
             lines.append(f"- **方法管线**：{_val(d.method_pipeline)}")
-            lines.append(f"- **关键技术**：{'；'.join(d.key_techniques) or '—'}")
+            lines.append(f"- **关键技术**：{_join_list(d.key_techniques)}")
             lines.append(f"- **实验设置**：{_fmt_setup(d.experiment_setup)}")
-            lines.append(f"- **代码/工件**：{'；'.join(d.code_links) or '—'}")
+            lines.append(f"- **代码/工件**：{_join_list(d.code_links)}")
             lines.append(f"- **复现要点（含隐含假设）**：{_val(d.assumptions_and_reproduction)}")
             lines.append(f"- **局限**：{_val(d.limitations)}")
             lines.append(f"- **与相关工作的差异**：{_val(d.related_differences)}")
