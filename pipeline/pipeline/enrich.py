@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+from html.parser import HTMLParser
 
 import httpx
 
@@ -127,3 +128,108 @@ def stage1(llm: DeepSeekClient, items: list[Item], chunk: int = 20) -> dict[str,
             except (KeyError, ValueError, TypeError):
                 log.warning("stage1 条目解析失败，跳过：%r", e)
     return out
+
+
+# ---- 第二段：可复现级深挖（Pass 3） ----
+
+STAGE2_SYSTEM = (
+    "你是论文深度分析助手，目标是让读者能够复现这篇论文。"
+    "基于提供的全文（或仅摘要）输出 JSON 对象，字段："
+    "problem_definition（问题定义）、method_pipeline（方法管线，分步骤）、"
+    "key_techniques（关键技术，字符串数组）、"
+    "experiment_setup（对象，含 datasets、metrics、baselines、key_hyperparams）、"
+    "code_links（代码/工件链接数组，没有则空数组）、"
+    "assumptions_and_reproduction（隐含假设与复现要点）、"
+    "limitations（局限）、related_differences（与相关工作的差异）。"
+    "全部用中文，专业术语保留英文。没有全文时基于摘要尽力填写，"
+    "并在 limitations 开头注明「仅基于摘要」。只输出 JSON。"
+)
+
+
+class DeepDive:
+    def __init__(self, problem_definition: str = "", method_pipeline: str = "",
+                 key_techniques: list[str] | None = None,
+                 experiment_setup: dict | None = None,
+                 code_links: list[str] | None = None,
+                 assumptions_and_reproduction: str = "", limitations: str = "",
+                 related_differences: str = "", fulltext: bool = True):
+        self.problem_definition = problem_definition
+        self.method_pipeline = method_pipeline
+        self.key_techniques = key_techniques or []
+        self.experiment_setup = experiment_setup or {}
+        self.code_links = code_links or []
+        self.assumptions_and_reproduction = assumptions_and_reproduction
+        self.limitations = limitations
+        self.related_differences = related_differences
+        self.fulltext = fulltext  # False = 无 HTML 全文，基于摘要深挖
+
+
+def deep_dive(llm: DeepSeekClient, item: Item, fulltext: str | None) -> DeepDive:
+    """第二段深挖。LLM 失败 → 返回空 DeepDive（仅保留速览，不阻塞批次）。"""
+    user = (f"论文：{item.title}\nURL: {item.url}\n摘要：{item.abstract}\n\n"
+            f"全文：\n{fulltext or '（无全文，仅基于摘要）'}")
+    try:
+        obj = llm.chat_json(STAGE2_SYSTEM, user)
+    except (ValueError, LLMUnavailable, httpx.HTTPError):
+        log.exception("stage2 深挖失败 %s，降级为仅速览", item.id)
+        return DeepDive(fulltext=bool(fulltext))
+    return DeepDive(
+        problem_definition=obj.get("problem_definition", ""),
+        method_pipeline=obj.get("method_pipeline", ""),
+        key_techniques=obj.get("key_techniques") or [],
+        experiment_setup=obj.get("experiment_setup") or {},
+        code_links=obj.get("code_links") or [],
+        assumptions_and_reproduction=obj.get("assumptions_and_reproduction", ""),
+        limitations=obj.get("limitations", ""),
+        related_differences=obj.get("related_differences", ""),
+        fulltext=bool(fulltext),
+    )
+
+
+# ---- 全文抓取 ----
+
+
+class _TextExtractor(HTMLParser):
+    _SKIP = {"script", "style", "noscript", "svg", "head"}
+
+    def __init__(self):
+        super().__init__()
+        self._parts: list[str] = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self._SKIP:
+            self._skip_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag in self._SKIP and self._skip_depth:
+            self._skip_depth -= 1
+
+    def handle_data(self, data):
+        if not self._skip_depth and data.strip():
+            self._parts.append(" ".join(data.split()))
+
+
+def extract_text(html: str, limit: int = 120_000) -> str:
+    p = _TextExtractor()
+    p.feed(html)
+    return " ".join(p._parts)[:limit]
+
+
+def fetch_html(client: httpx.Client, arxiv_id: str) -> str | None:
+    """arXiv HTML 全文；无 HTML 版本返回 None（降级为摘要深挖）。"""
+    resp = client.get(f"https://arxiv.org/html/{arxiv_id}")
+    if resp.status_code == 404:
+        return None
+    resp.raise_for_status()
+    return resp.text
+
+
+def download_pdf(client: httpx.Client, arxiv_id: str, dest) -> bool:
+    resp = client.get(f"https://arxiv.org/pdf/{arxiv_id}")
+    if resp.status_code != 200:
+        log.warning("PDF 下载失败 %s：HTTP %s", arxiv_id, resp.status_code)
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(resp.content)
+    return True
