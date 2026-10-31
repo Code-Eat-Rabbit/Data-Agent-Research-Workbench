@@ -1,0 +1,20 @@
+# 凭据（绝不入库）
+.env
+
+# 参考仓库（独立 git clone，各自更新）
+daily-arXiv-ai-enhanced/
+llm_wiki/
+
+# Claude Code 本地状态
+.claude/
+
+# Python 运行时产物
+__pycache__/
+.venv/
+*.egg-info/
+
+# 流水线运行日志
+pipeline/logs/
+
+# macOS
+.DS_Store
