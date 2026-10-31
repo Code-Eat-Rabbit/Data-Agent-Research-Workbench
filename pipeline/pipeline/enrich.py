@@ -70,7 +70,12 @@ class DeepSeekClient:
         for _ in range(2):  # 非法 JSON 重试 1 次
             resp = self._client.post(f"{self.url}/chat/completions", json=body, headers=headers)
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
+            try:
+                content = resp.json()["choices"][0]["message"]["content"]
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                raise ValueError(f"LLM 响应形状异常：{exc}") from exc
+            if not isinstance(content, str):
+                raise ValueError(f"LLM 响应 content 非字符串：{content!r}")
             try:
                 return _loads_loose(content)
             except (json.JSONDecodeError, TypeError) as exc:
@@ -106,7 +111,14 @@ def stage1(llm: DeepSeekClient, items: list[Item], chunk: int = 20) -> dict[str,
         except (ValueError, LLMUnavailable, httpx.HTTPError):
             log.exception("stage1 批次失败（%d 篇），降级为未增强", len(batch))
             continue
-        entries = result.get("results", []) if isinstance(result, dict) else result
+        if isinstance(result, dict):
+            entries = result.get("results") or []
+        elif isinstance(result, list):
+            entries = result
+        else:
+            entries = []
+        if not isinstance(entries, list):  # {"results": 3} 等真值非列表 → 整批视为空
+            entries = []
         for e in entries:
             try:
                 out[e["id"]] = Stage1(score=int(e["score"]), tldr=e.get("tldr", ""),

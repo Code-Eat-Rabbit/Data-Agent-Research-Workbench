@@ -27,7 +27,7 @@ def _s1(i, score):
 
 
 @respx.mock
-def test_chat_json_parses_plain_and_fenced_json(monkeypatch):
+def test_chat_json_parses_plain_json(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
     respx.post(CHAT_URL).mock(return_value=_resp('{"results": [1]}'))
     assert DeepSeekClient().chat_json("s", "u") == {"results": [1]}
@@ -74,3 +74,25 @@ def test_stage1_degrades_to_empty_on_http_error(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
     respx.post(CHAT_URL).mock(return_value=Response(500))
     assert stage1(DeepSeekClient(), [_item(1)]) == {}
+
+
+@respx.mock
+def test_chat_json_parses_fenced_json(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
+    respx.post(CHAT_URL).mock(return_value=_resp('```json\n{"ok": 1}\n```'))
+    assert DeepSeekClient().chat_json("s", "u") == {"ok": 1}
+
+
+@respx.mock
+def test_chat_json_wraps_malformed_response_shape(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
+    respx.post(CHAT_URL).mock(return_value=Response(200, json={"error": "oops"}))
+    with pytest.raises(ValueError):
+        DeepSeekClient().chat_json("s", "u")
+
+
+def test_stage1_skips_non_iterable_results(monkeypatch):
+    class FakeLLM:
+        def chat_json(self, system, user):
+            return {"results": 3}
+    assert stage1(FakeLLM(), [_item(1)]) == {}
