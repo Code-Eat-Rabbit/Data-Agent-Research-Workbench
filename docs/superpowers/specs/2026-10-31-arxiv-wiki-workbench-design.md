@@ -11,6 +11,8 @@
 - `daily-arXiv-ai-enhanced/` — 参考：每日流水线形态、paper 条目 Markdown 模板、去重思路
 - `llm_wiki/` — 参考：LLM Wiki 模式（raw → wiki → schema 三层、index/log 导航、frontmatter + `[[双链]]` 规范）
 
+**两个参考仓库是临时的**：所需资产（流水线形态、条目模板、去重思路、wiki 目录学）已在设计阶段吸收进本规格，工作台建成后两个目录将直接删除。流水线与 wiki 对它们**零运行时依赖**。
+
 研究主题范围（已确认）：**数据分析 agent**（text-to-SQL、data science agent、自动数据分析）+ **数据工程×LLM**（NL2SQL、语义层、LLM+数据库、data discovery/cleaning、数据基础设施）。
 
 ## 2. 目标 / 非目标
@@ -73,7 +75,7 @@ data-agent-research/
 │   ├── log.md                   # ## [YYYY-MM-DD] ingest | 标题（可 grep）
 │   ├── papers/                  # 每篇高分论文一页
 │   └── concepts/                # 主题/概念页，双链枢纽
-├── daily-arXiv-ai-enhanced/     # 参考仓库（.gitignore 排除，独立更新）
+├── daily-arXiv-ai-enhanced/     # 临时参考，建成后删除（.gitignore 排除）
 └── llm_wiki/                    # 同上
 ```
 
@@ -174,7 +176,7 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 1. **目的**：data agent 研究工作台；读 wiki 先读 `wiki/index.md`
 2. **目录地图**：§4 的结构说明与各目录职责
 3. **页面模板**：
-   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[] / concepts[[]]`；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / 与相关工作的差异 / 局限 / 链接
+   - paper 页 frontmatter：`type / title / arxiv_id / source / score / date_ingested / url / sources[] / concepts[[]]`，预留可选 `zotero_item_key` / `citekey`（Zotero 方向 B 落地时启用，§10.2）；正文分节：TL;DR / 问题 / 方法管线 / 关键设计选择 / 实验 / 与相关工作的差异 / 局限 / 链接
    - concept 页 frontmatter：`type / title / created`；正文：定义、当前认识、关键论文（`[[…]]`）、开放问题
 4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于深挖结果写 paper 页（按需补读全文）→ 创建/更新 concept 页并织入双链 → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
 5. **会话提醒（硬性指令）**：每次开会话检查 `raw/daily/` 最新文件与账本待沉淀数，主动提醒"N 篇待沉淀"
@@ -204,17 +206,22 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
 ## 9. 运维
 
 - **launchd**：`~/Library/LaunchAgents/com.dataagent.research.plist`，每日 10:30（arXiv 公告约北京次日 09:00 可见后），stdout/stderr 落 `pipeline/logs/`
-- **git**：顶层 `git init -b main`；conventional commits；两个参考仓库 .gitignore 排除、保持独立 clone
+- **git**：顶层 `git init -b main`；conventional commits；两个参考仓库建成验收后删除，并同步移除 .gitignore 中对应条目
 - **默认值**（均写入配置可改）：深挖阈值 8、窗口 3 天、digest 只展开高分篇
 
-## 10. 扩展：接入新数据源
+## 10. 扩展点
 
-以公众号为例的接入路径（未来独立子项目）：
+### 10.1 新数据源（以公众号为例，未来独立子项目）
 
 1. 新建 `pipeline/sources/wechat.py` 实现 `SourceAdapter`，产出 `type: article` 的 Item（正文进 content，跳过第二段全文抓取）
-2. `sources.yaml` 启用；`raw/wechat/` 目录由该源自管
+2. `sources.yaml` 启用；`raw/wechat/` 目录由该源自管（含自己的 index.jsonl 账本）
 3. digest 自动多出"今日公众号"一节（digest.py 合并逻辑源无关）
 4. CLAUDE.md 增加沉淀路由：article → 新页面类型（如 `wiki/articles/`），schema 预留该扩展点但不预建
+
+### 10.2 Zotero 集成（两条正交路径，本期均不实现）
+
+- **方向 B（用户优先）：高质量文献回写 Zotero** —— ingest 高分论文时，经**本机 Zotero MCP** 按 arXiv id 添加到指定 collection，供后续人工阅读；pipeline 不参与、代码零改动，落地时仅在 CLAUDE.md ingest 规程末尾追加可选步骤，并启用 paper 页 frontmatter 的预留字段 `zotero_item_key` / `citekey`（§6.3 已预留）
+- **方向 A：Zotero 作为数据源** —— Better BibTeX 把指定 collection 自动导出为 JSON 至固定路径，`sources/zotero.py` 读取并归一为 Item，走既有流水线（与公众号接入同构）
 
 ## 11. 安全注意
 
