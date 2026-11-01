@@ -20,3 +20,6 @@ raw/arxiv/pdf/
 
 # macOS
 .DS_Store
+
+# 种子收件箱（本地待办，不入 git）
+raw/inbox.txt

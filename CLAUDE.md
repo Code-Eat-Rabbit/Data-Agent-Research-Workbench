@@ -10,6 +10,8 @@
 ## 2. 目录地图
 
 - `raw/daily/YYYY-MM-DD.md` — 每日 digest（分层速览 + 深挖产出存档），人读入口
+- `raw/inbox.txt` — 种子收件箱（gitignore）：一行一条 arxiv 链接/id，`pipeline run` 自动消费
+- `raw/seeds/YYYY-MM-DD.md` — 种子批次存档（与每日 digest 高分区同构，追加式）
 - `raw/arxiv/index.jsonl` — 论文账本（状态机：`digested` → `ingested`）
 - `raw/arxiv/pdf/YYYY-MM/*.pdf` — 高分论文 PDF 本地档案（gitignore，离线可读）
 - `wiki/papers/` — 每篇已沉淀高分论文一页（知识卡）
@@ -93,7 +95,11 @@ created: 2026-11-01
 
 digest 中任一中分篇（score 6–7.9）可当场升格：用户指定 → 抓 `arxiv.org/html/{id}` 全文按深挖标准分析 + 下载 PDF 入 `raw/arxiv/pdf/YYYY-MM/` → 按 §4 步骤 3–8 建页沉淀 → 账本该行 `score` 更新、`has_pdf=true`。
 
-## 8. lint 规程
+## 8. 种子收件箱（事件驱动补种）
+
+向 `raw/inbox.txt`（gitignore）追加 arxiv 链接或裸 id（一行一条，`#` 注释）即可补种重要文献。`pipeline run` / `backfill` 开头自动消费：按 id 抓元数据 → 完整深挖（全文三级降级：arxiv HTML → 本地 PDF + docling CLI → 仅摘要）→ 追加写入 `raw/seeds/YYYY-MM-DD.md` → 账本登记（`score=9`、`origin=seed`）。处理成功的行移出收件箱，失败的保留待下次重试；无法解析的行原样保留并警告。要立即处理可手动跑 `uv run --project pipeline --env-file .env pipeline run`（当日 daily digest 已存在时日程部分自动空转，只消费收件箱）。种子随后由 §6 提醒与 §4 ingest 正常沉淀，无任何特判。清单梳理约束：优先 2022-01 之后的文献。
+
+## 9. lint 规程
 
 ingest 后顺带执行，或每月一次：
 
@@ -103,7 +109,7 @@ ingest 后顺带执行，或每月一次：
 4. log.md 可 grep：`grep "^## \[" wiki/log.md` 逐行可解析
 5. 账本一致：`status=ingested` 的条目都有对应 paper 页
 
-## 9. commit 约定
+## 10. commit 约定
 
 - 流水线产物：`daily: YYYY-MM-DD digest` / `daily: backfill N days`
 - wiki 沉淀：`wiki: ingest arxiv:{id}`
