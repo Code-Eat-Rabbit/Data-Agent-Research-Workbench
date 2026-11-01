@@ -84,3 +84,26 @@ def test_digest_mid_table_escapes_pipes_and_newlines():
     assert r"问题\|A" in md
     assert "方法 B" in md
     assert r"C\|D" in md
+
+
+def _view(score=9):
+    it = Item(id="arxiv:2610.00001", source="arxiv", type="paper", title="t",
+              authors=[], url="u", published_date="2026-11-01",
+              abstract="a", version="v1")
+    return EntryView(item=it, stage1=Stage1(score=score, tldr="x"), dive=None, pdf_path=None)
+
+
+def test_render_digest_default_title_unchanged():
+    md = render_digest("2026-11-01", [_view()], 8)
+    assert md.startswith("# arXiv 日报 · 2026-11-01\n")
+
+
+def test_render_digest_custom_title():
+    md = render_digest("2026-11-01", [_view()], 8, title="# 种子库 · 2026-11-01")
+    assert md.startswith("# 种子库 · 2026-11-01\n")
+
+
+def test_render_digest_empty_title_omits_header():
+    md = render_digest("2026-11-01", [_view()], 8, title="")
+    assert not md.startswith("#")
+    assert md.startswith("- 收录 1 篇")

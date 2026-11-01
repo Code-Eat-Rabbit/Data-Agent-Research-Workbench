@@ -42,12 +42,17 @@ def _cell(value) -> str:
 
 
 def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
-                  note: str | None = None) -> str:
+                  note: str | None = None, title: str | None = None) -> str:
+    """title：None=默认日报标题；具体字符串=自定义标题；""=省略标题行（追加批次用）。"""
     high = [v for v in views if v.stage1 and v.stage1.score >= deep_threshold]
     mid = [v for v in views if v.stage1 and MID_FLOOR <= v.stage1.score < deep_threshold]
     low = [v for v in views if not v.stage1 or v.stage1.score < MID_FLOOR]
 
-    lines = [f"# arXiv 日报 · {date_str}", ""]
+    if title is None:
+        title = f"# arXiv 日报 · {date_str}"
+    lines: list[str] = []
+    if title:
+        lines += [title, ""]
     lines.append(f"- 收录 {len(views)} 篇：高分 {len(high)} / 中分 {len(mid)} / 低分 {len(low)}")
     if note:
         lines.append(f"- **注意**：{note}")
