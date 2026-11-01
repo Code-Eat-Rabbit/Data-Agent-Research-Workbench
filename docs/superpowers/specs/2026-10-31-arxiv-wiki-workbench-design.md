@@ -188,7 +188,7 @@ CLAUDE.md 是 wiki 的 schema 文档，包含以下章节（实现时写入）�
    - concept 页 frontmatter：`type / title / created`；正文：定义、当前认识、关键论文（`[[…]]`）、开放问题
 4. **ingest 规程（提醒式）**：查账本 `status=digested` 高分条目 → 用户确认 → 基于 digest 中深挖产出写 paper 页（按需读本地 PDF `raw/arxiv/pdf/`，离线可用）→ 创建/更新 concept 页并织入双链 → 更新 `index.md` → `log.md` 追加 `## [YYYY-MM-DD] ingest | 标题` → 账本 status 翻 `ingested`
 5. **查询规程（检索闭环入口）**：回答研究问题走固定路径——先读 `index.md` 定位 → 相关 concept 页（跨论文认识）与 paper 页（单篇细节）→ 仍不够时回溯 `raw/daily/` digest 或本地 PDF 原文；不全局扫目录
-6. **会话提醒（硬性指令）**：每次开会话检查账本 `status=digested` 数量，主动报告"N 篇待沉淀"
+6. **会话提醒（硬性指令）**：每次开会话检查账本 `status=digested` 且 `score>=8` 的条数（与第 4 条 ingest 候选口径一致），若 > 0 主动报告"有 N 篇高分论文待沉淀"；中低分条目仅入册不提醒（升格通道按需处理）
 7. **升格通道**：digest 中任一中分篇可当场升格——用户指定 → Claude 按 §5.3 第二段标准现场抓全文深挖 + 下载 PDF 入 `raw/arxiv/pdf/` → 建 paper 页 → 账本更新 score 覆盖、`has_pdf=true`。中分不是死档
 8. **lint 规程**：悬空双链检查、index.md 与实际文件一致性、frontmatter 完整性、log.md 前缀可 grep；ingest 时顺带或每月一次
 9. **commit 约定**：`daily: YYYY-MM-DD digest` / `wiki: ingest {id}`
