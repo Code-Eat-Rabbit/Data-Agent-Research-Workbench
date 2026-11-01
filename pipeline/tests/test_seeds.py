@@ -39,7 +39,7 @@ def test_fulltext_via_docling_reads_markdown(tmp_path, monkeypatch):
         return "/opt/homebrew/bin/docling" if name == "docling" else None
 
     def fake_run(cmd, **kw):
-        outdir = Path(cmd[cmd.index("-o") + 1])
+        outdir = Path(cmd[cmd.index("--output") + 1])
         outdir.mkdir(parents=True, exist_ok=True)
         (outdir / "2305.03111.md").write_text("# 转出的全文", encoding="utf-8")
         return _FakeProc(0)

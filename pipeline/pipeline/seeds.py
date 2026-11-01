@@ -38,7 +38,7 @@ def _fulltext_via_docling(pdf_path: Path) -> str | None:
     with tempfile.TemporaryDirectory() as td:
         try:
             proc = subprocess.run(
-                [exe, "convert", str(pdf_path), "--to", "md", "-o", td],
+                [exe, "convert", str(pdf_path), "--to", "md", "--output", td],
                 capture_output=True, timeout=DOCLING_TIMEOUT)
         except (subprocess.TimeoutExpired, OSError):
             log.warning("docling 转换失败 %s", pdf_path.name, exc_info=True)
