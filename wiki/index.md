@@ -6,20 +6,39 @@
 
 | arxiv_id | 标题 | 分数 | 沉淀日期 | concepts |
 |---|---|---|---|---|
+| 2302.05965 | RESDSQL: Decoupling Schema Linking and Skeleton Parsing for Text-to-SQL | 9 | 2026-11-01 | text-to-sql, schema-linking |
 | 2304.11015 | DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction | 9 | 2026-11-01 | text-to-sql |
-| 2305.03111 | BIRD: Can LLM Already Serve as A Database Interface? | 9 | 2026-11-01 | text-to-sql, agent-benchmark |
+| 2305.03111 | Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs | 9 | 2026-11-01 | text-to-sql, agent-benchmark |
+| 2308.15363 | Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation | 9 | 2026-11-01 | text-to-sql |
 | 2312.11242 | MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL | 9 | 2026-11-01 | text-to-sql |
-| 2407.01725 | DiscoveryBench: Towards Data-Driven Discovery with LLMs | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2401.05507 | InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2403.05307 | Tapilot-Crossing: Benchmarking and Evolving LLMs Towards Interactive Data Analysis Agents | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2405.07467 | MCS-SQL: Leveraging Multiple Prompts and Multiple-Choice Selection For Text-to-SQL Generation | 9 | 2026-11-01 | text-to-sql, schema-linking |
+| 2405.16755 | CHESS: Contextual Harnessing for Efficient SQL Synthesis | 9 | 2026-11-01 | text-to-sql, schema-linking |
+| 2407.01725 | DiscoveryBench: Towards Data-Driven Discovery with Large Language Models | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2408.07702 | The Death of Schema Linking? Text-to-SQL in the Age of Well-Reasoned Language Models | 9 | 2026-11-01 | text-to-sql, schema-linking |
 | 2408.14717 | Text2SQL is Not Enough: Unifying AI and Databases with TAG | 9 | 2026-11-01 | ai-db-integration, text-to-sql |
-| 2410.06011 | LLM Enhanced Text-to-SQL Generation: A Survey | 9 | 2026-11-01 | text-to-sql |
+| 2409.02038 | BEAVER: An Enterprise Benchmark for Text-to-SQL | 9 | 2026-11-01 | text-to-sql, agent-benchmark |
+| 2410.06011 | Large Language Model Enhanced Text-to-SQL Generation: A Survey | 9 | 2026-11-01 | text-to-sql |
 | 2410.20424 | AutoKaggle: A Multi-Agent Framework for Autonomous Data Science Competitions | 9 | 2026-11-01 | data-science-agent |
-| 2411.07763 | Spider 2.0: Evaluating LMs on Real-World Enterprise Text-to-SQL Workflows | 9 | 2026-11-01 | text-to-sql, agent-benchmark |
+| 2411.00073 | RSL-SQL: Robust Schema Linking in Text-to-SQL Generation | 9 | 2026-11-01 | text-to-sql, schema-linking |
+| 2411.07763 | Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows | 9 | 2026-11-01 | text-to-sql, agent-benchmark |
+| 2505.14738 | R&D-Agent: An LLM-Agent Framework Towards Autonomous Data Science | 9 | 2026-11-01 | data-science-agent |
+| 2506.23719 | DABstep: Data Agent Benchmark for Multi-step Reasoning | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2511.22884 | InsightEval: An Expert-Curated Benchmark for Assessing Insight Discovery in LLM-Driven Data Agents | 9 | 2026-11-01 | data-science-agent, agent-benchmark |
+| 2512.14277 | SPARQL-LLM: Real-Time SPARQL Query Generation from Natural Language Questions | 9 | 2026-11-01 | text-to-sparql |
+| 2605.15865 | From Text to DSL: Evaluating Grammar-Based Model Generation Using Open LLMs | 9 | 2026-11-01 | text-to-dsl |
+| 2608.26157 | GROUND: Reducing Hallucinations in LLM-Based Enterprise Analytics Through Governed Semantic Definitions | 9 | 2026-11-01 | semantic-layer, text-to-sql |
 
 ## Concepts
 
 | slug | 标题 | 创建日期 | 论文数 |
 |---|---|---|---|
-| text-to-sql | text-to-SQL | 2026-11-01 | 5 |
-| agent-benchmark | agent-benchmark | 2026-11-01 | 3 |
-| data-science-agent | data-science-agent | 2026-11-01 | 2 |
+| text-to-sql | text-to-SQL | 2026-11-01 | 14 |
+| agent-benchmark | agent-benchmark | 2026-11-01 | 8 |
+| data-science-agent | data-science-agent | 2026-11-01 | 7 |
+| schema-linking | schema-linking | 2026-11-01 | 5 |
 | ai-db-integration | ai-db-integration | 2026-11-01 | 1 |
+| semantic-layer | semantic-layer | 2026-11-01 | 1 |
+| text-to-dsl | text-to-dsl | 2026-11-01 | 1 |
+| text-to-sparql | text-to-sparql | 2026-11-01 | 1 |

@@ -12,7 +12,7 @@ created: 2026-11-01
 
 - 起点论断来自 [[2408.14717]]（TAG）：text-to-SQL、RAG、pipelines 各自只覆盖 NL×DB 查询空间的一小块；TAG（Table-Augmented Generation）统一框架下，手写 TAG 管线总体 55% 准确率，而 text-to-SQL/RAG 基线 ≤20%（部分类别 0%）——**"text2SQL is not enough" 是有量化证据的方向性主张**。
 - 与 [[text-to-sql]] 的关系：TAG 不是否定 text-to-SQL，而是把它定位为融合范式的一个特例；工程实现依托 LOTUS 等语义算子库。
-- 相邻脉络：企业语义层/受控定义（GROUND，待沉淀 arxiv:2608.26157）从"治理"角度逼近同一问题——用受控语义定义压缩幻觉空间，与 TAG 的"扩展查询空间"互补。
+- 相邻脉络：企业语义层/受控定义（[[2608.26157]] GROUND，见 [[semantic-layer]]）从"治理"角度逼近同一问题——用受控语义定义压缩幻觉空间，与 TAG 的"扩展查询空间"互补。
 - 企业级 agentic 工作流（[[2411.07763]]）可视为该方向在评测侧的具象化。
 
 ## 关键论文
