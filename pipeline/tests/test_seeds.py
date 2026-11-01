@@ -151,3 +151,80 @@ def test_process_inbox_skips_ids_already_in_ledger(tmp_repo, monkeypatch):
     assert len(lines) == 2
     assert json.loads(lines[1])["id"] == "arxiv:2305.00002"
     assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == ""  # 两行都移除
+
+
+def test_process_inbox_html_404_falls_back_to_docling(tmp_repo, monkeypatch):
+    items = [_seed_item(1)]
+    calls = _patch_pipeline(monkeypatch, items, text_full=None)  # fetch_html → None
+
+    def fake_docling(pdf_path):
+        calls["docling"] = str(pdf_path)
+        return "docling 转出的全文"
+
+    monkeypatch.setattr(seeds, "_fulltext_via_docling", fake_docling)
+    _write_inbox(tmp_repo, "2305.00001\n")
+
+    seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    assert calls["dive_texts"] == [("arxiv:2305.00001", "docling 转出的全文")]
+    assert calls["docling"].endswith("2305.00001.pdf")
+
+
+def test_process_inbox_abstract_only_when_docling_unavailable(tmp_repo, monkeypatch):
+    items = [_seed_item(1)]
+    calls = _patch_pipeline(monkeypatch, items, text_full=None)
+    monkeypatch.setattr(seeds, "_fulltext_via_docling", lambda pdf: None)
+    _write_inbox(tmp_repo, "2305.00001\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    assert calls["dive_texts"] == [("arxiv:2305.00001", None)]  # 摘要深挖
+    md = out.read_text(encoding="utf-8")
+    assert "全文不可达（仅摘要深挖）：2305.00001" in md
+    assert "基于摘要" in md  # digest 折叠头标注
+
+
+def test_process_inbox_item_failure_keeps_line(tmp_repo, monkeypatch):
+    items = [_seed_item(1), _seed_item(2)]
+
+    def fake_deep(llm, it, text):
+        if it.id == "arxiv:2305.00001":
+            raise ValueError("boom")
+        return DeepDive(problem_definition="pd")
+
+    calls = _patch_pipeline(monkeypatch, items)
+    monkeypatch.setattr(seeds, "deep_dive", fake_deep)
+    _write_inbox(tmp_repo, "2305.00001\n2305.00002\n")
+
+    seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    lines = (tmp_repo / "raw/arxiv/index.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(l)["id"] for l in lines] == ["arxiv:2305.00002"]  # 失败篇不入账
+    assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == "2305.00001\n"
+
+
+def test_process_inbox_missing_id_kept_for_retry(tmp_repo, monkeypatch):
+    items = [_seed_item(2)]  # API 只返回 00002，请求里的 00001 缺失
+    _patch_pipeline(monkeypatch, items)
+    _write_inbox(tmp_repo, "2305.00001\n2305.00002\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    assert "API 未返回（保留重试）：2305.00001" in out.read_text(encoding="utf-8")
+    assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == "2305.00001\n"
+
+
+def test_process_inbox_fetch_error_keeps_everything(tmp_repo, monkeypatch):
+    from pipeline.sources.arxiv import ArxivFetchError
+    _patch_pipeline(monkeypatch, [], fetch_error=ArxivFetchError("down"))
+    _write_inbox(tmp_repo, "2305.00001\n")
+
+    assert seeds.process_inbox(tmp_repo, TOPICS, today=TODAY) is None
+    assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == "2305.00001\n"
+    assert not (tmp_repo / "raw/seeds").exists()
+
+
+def test_process_inbox_missing_file_is_noop(tmp_repo, monkeypatch):
+    assert seeds.process_inbox(tmp_repo, TOPICS, today=TODAY) is None
+    assert not (tmp_repo / "raw/seeds").exists()
+    assert not (tmp_repo / "raw/arxiv/index.jsonl").exists()
