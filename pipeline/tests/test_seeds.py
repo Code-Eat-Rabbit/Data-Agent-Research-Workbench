@@ -228,3 +228,38 @@ def test_process_inbox_missing_file_is_noop(tmp_repo, monkeypatch):
     assert seeds.process_inbox(tmp_repo, TOPICS, today=TODAY) is None
     assert not (tmp_repo / "raw/seeds").exists()
     assert not (tmp_repo / "raw/arxiv/index.jsonl").exists()
+
+
+def test_process_inbox_second_batch_appends_without_rewrite(tmp_repo, monkeypatch):
+    sentinel = tmp_repo / "raw/seeds/2026-11-01.md"
+    sentinel.parent.mkdir(parents=True, exist_ok=True)
+    sentinel.write_text("# 既有种子存档 不得被覆盖\n", encoding="utf-8")
+
+    items = [_seed_item(1)]
+    _patch_pipeline(monkeypatch, items)
+    _write_inbox(tmp_repo, "2305.00001\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    md = out.read_text(encoding="utf-8")
+    assert md.startswith("# 既有种子存档 不得被覆盖\n")          # 已有内容原样
+    assert "## 追加批次 " in md and "（1 篇）" in md                # 批次节标题
+    assert "### [9] seed paper" in md                              # 本批内容
+    assert md.index("不得被覆盖") < md.index("## 追加批次")         # 顺序：旧在前
+    assert not sentinel.with_suffix(".md.tmp").exists()
+
+
+def test_process_inbox_empty_views_notes_only_still_writes(tmp_repo, monkeypatch):
+    """全部 skip/缺失时也要留痕（注意区）。"""
+    (tmp_repo / "raw/arxiv").mkdir(parents=True, exist_ok=True)
+    (tmp_repo / "raw/arxiv/index.jsonl").write_text(
+        json.dumps({"id": "arxiv:2305.00001", "date_seen": "2026-10-30", "score": 7,
+                    "status": "digested", "has_pdf": False, "version": "v1"}) + "\n",
+        encoding="utf-8")
+    _patch_pipeline(monkeypatch, [])
+    _write_inbox(tmp_repo, "2305.00001\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    md = out.read_text(encoding="utf-8")
+    assert "已在账本，跳过：2305.00001" in md
