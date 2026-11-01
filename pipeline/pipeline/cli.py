@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .config import load_sources, load_topics
 from .runner import run_day
+from .seeds import process_inbox
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -61,6 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     if "arxiv" not in sources.enabled:
         log.error("config/sources.yaml 未启用 arxiv 源")
         return 1
+
+    process_inbox(REPO_ROOT, topics)
 
     if args.cmd == "run":
         run_day(REPO_ROOT, topics)
