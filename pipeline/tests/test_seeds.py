@@ -1,3 +1,4 @@
+import json
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -71,3 +72,82 @@ def test_fulltext_via_docling_timeout_returns_none(tmp_path, monkeypatch):
 
     monkeypatch.setattr(seeds.subprocess, "run", boom)
     assert seeds._fulltext_via_docling(pdf) is None
+
+
+def _patch_pipeline(monkeypatch, items, text_full="<p>full</p>", dive_ok=True,
+                    fetch_error=None):
+    """mock seeds 模块命名空间内的全部外部依赖；返回调用记录。"""
+    calls = {"dive_texts": [], "pdf": []}
+
+    def fake_fetch_by_id(http, ids):
+        if fetch_error:
+            raise fetch_error
+        return [it for it in items if it.id.removeprefix("arxiv:") in ids]
+
+    def fake_stage1(llm, fresh, chunk=20):
+        return {it.id: Stage1(score=5, tldr="速览", problem="问题",
+                              method="方法", conclusion="结论", details="细节")
+                for it in fresh}
+
+    def fake_deep(llm, it, text):
+        calls["dive_texts"].append((it.id, text))
+        if not dive_ok:
+            raise ValueError("boom")
+        return DeepDive(problem_definition="pd", fulltext=text is not None)
+
+    def fake_pdf(http, aid, dest):
+        calls["pdf"].append(aid)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"%PDF")
+        return True
+
+    monkeypatch.setattr(seeds, "fetch_by_id", fake_fetch_by_id)
+    monkeypatch.setattr(seeds, "stage1", fake_stage1)
+    monkeypatch.setattr(seeds, "deep_dive", fake_deep)
+    monkeypatch.setattr(seeds, "download_pdf", fake_pdf)
+    monkeypatch.setattr(seeds, "fetch_html", lambda http, aid: text_full)
+    return calls
+
+
+def test_process_inbox_happy_path(tmp_repo, monkeypatch):
+    items = [_seed_item(1), _seed_item(2)]
+    calls = _patch_pipeline(monkeypatch, items)
+    _write_inbox(tmp_repo, "# 冷启动\nhttps://arxiv.org/abs/2305.00001\n2305.00002\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    assert out == tmp_repo / "raw/seeds/2026-11-01.md"
+    md = out.read_text(encoding="utf-8")
+    assert md.startswith("# 种子库 · 2026-11-01\n")
+    assert "### [9] seed paper" in md            # 钦定分 9，非 stage1 的 5
+    assert "## 待沉淀清单" in md
+    assert "arxiv:2305.00001 — seed paper" in md
+    lines = (tmp_repo / "raw/arxiv/index.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    assert json.loads(lines[0]) == {"id": "arxiv:2305.00001", "date_seen": "2026-11-01",
+                                    "score": 9, "status": "digested", "has_pdf": True,
+                                    "version": "v2", "origin": "seed"}
+    assert json.loads(lines[1])["id"] == "arxiv:2305.00002"
+    assert (tmp_repo / "raw/arxiv/pdf/2026-11/2305.00001.pdf").exists()
+    # 收件箱清空（成功行移除，注释行保留策略见 write_inbox：无失败则只剩注释）
+    assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == "# 冷启动\n"
+
+
+def test_process_inbox_skips_ids_already_in_ledger(tmp_repo, monkeypatch):
+    (tmp_repo / "raw/arxiv").mkdir(parents=True, exist_ok=True)
+    (tmp_repo / "raw/arxiv/index.jsonl").write_text(
+        json.dumps({"id": "arxiv:2305.00001", "date_seen": "2026-10-30", "score": 7,
+                    "status": "digested", "has_pdf": False, "version": "v1"}) + "\n",
+        encoding="utf-8")
+    items = [_seed_item(1), _seed_item(2)]
+    calls = _patch_pipeline(monkeypatch, items)
+    _write_inbox(tmp_repo, "2305.00001\n2305.00002\n")
+
+    out = seeds.process_inbox(tmp_repo, TOPICS, today=TODAY)
+
+    assert "已在账本，跳过：2305.00001" in out.read_text(encoding="utf-8")
+    assert calls["dive_texts"][0][0] == "arxiv:2305.00002"  # 只有新 id 进深挖
+    lines = (tmp_repo / "raw/arxiv/index.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    assert json.loads(lines[1])["id"] == "arxiv:2305.00002"
+    assert (tmp_repo / "raw/inbox.txt").read_text(encoding="utf-8") == ""  # 两行都移除
