@@ -4,6 +4,7 @@
 """
 
 import logging
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -95,9 +96,12 @@ def run_day(repo: Path, topics: Topics, as_of: date | None = None) -> Path:
             extra = f"（{len(fresh)} 篇新增未入当日 digest）" if fresh else ""
             log.info("%s：digest 已存在，跳过重写%s", today, extra)
         else:
-            digest_path.write_text(
+            # 先写 digest 后记账本：中断时宁可丢 digest 也不留"已 digested 但无 digest 可见"的账本记录（不可变语义下的更优失败模式）
+            tmp = digest_path.with_suffix(".md.tmp")
+            tmp.write_text(
                 render_digest(today.isoformat(), views, topics.deep_dive_threshold, note),
                 encoding="utf-8")
+            os.replace(tmp, digest_path)
         append_records(ledger_path, records)
         log.info("%s：候选 %d，新增 %d，digest=%s", today, len(candidates), len(fresh), digest_path.name)
         return digest_path

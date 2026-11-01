@@ -46,6 +46,14 @@ def test_load_ledger_skips_corrupt_lines(tmp_path, caplog):
     assert any("坏行" in r.message for r in caplog.records)
 
 
+def test_load_ledger_skips_valid_json_without_id(tmp_path, caplog):
+    p = tmp_path / "index.jsonl"
+    p.write_text('{"id": "a"}\n42\n[1, 2]\n{"no_id": true}\n', encoding="utf-8")
+    # 42/[1,2] 走 TypeError，{"no_id": true} 走 KeyError：三者均跳过且告警
+    assert load_ledger(p) == {"a": {"id": "a"}}
+    assert any("坏行" in r.message for r in caplog.records)
+
+
 def test_append_records_dedupes_within_batch(tmp_path):
     p = tmp_path / "index.jsonl"
     fresh = append_records(p, [

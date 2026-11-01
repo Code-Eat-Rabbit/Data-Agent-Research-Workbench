@@ -65,3 +65,22 @@ def test_digest_safe_with_malformed_dive_fields():
     assert "**关键技术**：反思式规划" in md
     assert "**代码/工件**：—" in md
     assert "**实验设置**：—" in md
+
+
+def test_digest_empty_mid_shows_placeholder_not_table():
+    md = render_digest("2026-10-31", [_v(9), _v(3)], deep_threshold=8)
+    assert "（今日无中分篇）" in md
+    assert "| 分数 |" not in md
+
+
+def test_digest_mid_table_escapes_pipes_and_newlines():
+    s1 = Stage1(score=7, tldr="速览", problem="问题|A", method="方法\nB",
+                conclusion="结论", details="C|D")
+    it = Item(id="arxiv:2610.7777", source="arxiv", type="paper",
+              title="管道论文", authors=["张三"], url="https://arxiv.org/abs/x7",
+              published_date="2026-10-31", abstract="摘要", version="v1")
+    md = render_digest("2026-10-31", [EntryView(item=it, stage1=s1, dive=None, pdf_path=None)],
+                       deep_threshold=8)
+    assert r"问题\|A" in md
+    assert "方法 B" in md
+    assert r"C\|D" in md

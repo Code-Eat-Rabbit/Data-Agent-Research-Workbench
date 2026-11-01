@@ -36,6 +36,11 @@ def _val(text: str) -> str:
     return text if text else "—"
 
 
+def _cell(value) -> str:
+    """表格单元格转义：| 会破坏 Markdown 表格结构，换行会断行。"""
+    return str(value).replace("|", "\\|").replace("\n", " ") or "—"
+
+
 def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
                   note: str | None = None) -> str:
     high = [v for v in views if v.stage1 and v.stage1.score >= deep_threshold]
@@ -87,14 +92,18 @@ def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
 
     lines.append(f"## 中分速览区（{MID_FLOOR} – {deep_threshold - 1}）")
     lines.append("")
-    lines.append("| 分数 | 标题 | 问题 | 方法 | 结论 | 关键细节 |")
-    lines.append("|---|---|---|---|---|---|")
-    for v in sorted(mid, key=lambda v: -v.stage1.score):
-        s1 = v.stage1
-        title = f"[{v.item.title}]({v.item.url})"
-        lines.append(f"| {s1.score} | {title} | {_val(s1.problem)} | {_val(s1.method)} "
-                     f"| {_val(s1.conclusion)} | {_val(s1.details)} |")
-    lines.append("")
+    if not mid:
+        lines.append("（今日无中分篇）")
+        lines.append("")
+    else:
+        lines.append("| 分数 | 标题 | 问题 | 方法 | 结论 | 关键细节 |")
+        lines.append("|---|---|---|---|---|---|")
+        for v in sorted(mid, key=lambda v: -v.stage1.score):
+            s1 = v.stage1
+            title = f"[{v.item.title}]({v.item.url})"
+            lines.append(f"| {s1.score} | {title} | {_cell(_val(s1.problem))} | {_cell(_val(s1.method))} "
+                         f"| {_cell(_val(s1.conclusion))} | {_cell(_val(s1.details))} |")
+        lines.append("")
 
     lines.append(f"## 低分区（< {MID_FLOOR}）")
     lines.append("")

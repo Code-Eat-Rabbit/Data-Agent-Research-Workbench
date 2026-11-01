@@ -64,3 +64,12 @@ def test_fetch_window_raises_after_retries(monkeypatch):
         return_value=Response(500))
     with pytest.raises(ArxivFetchError):
         fetch_window(httpx.Client(), TOPICS, "202610290000", "202610312359")
+
+
+@respx.mock
+def test_fetch_window_malformed_xml_degrades_to_fetch_error(monkeypatch):
+    _no_sleep(monkeypatch)
+    respx.get("https://export.arxiv.org/api/query").mock(
+        return_value=Response(200, text="<feed>truncated"))
+    with pytest.raises(ArxivFetchError):
+        fetch_window(httpx.Client(), TOPICS, "202610290000", "202610312359")

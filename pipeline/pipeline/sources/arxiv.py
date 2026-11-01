@@ -68,7 +68,11 @@ def fetch_window(client: httpx.Client, topics: Topics,
             "max_results": str(PAGE_SIZE),
         }
         body = _get_with_retry(client, params)
-        batch = parse_atom(body)
+        try:
+            batch = parse_atom(body)
+        except ET.ParseError as exc:
+            log.warning("arXiv 响应 XML 畸形：%s", exc)
+            raise ArxivFetchError(f"malformed atom: {exc}") from exc
         collected.extend(batch)
         if len(batch) < PAGE_SIZE:
             break
