@@ -1,10 +1,6 @@
 # 凭据（绝不入库）
 .env
 
-# 参考仓库（独立 git clone，各自更新）
-daily-arXiv-ai-enhanced/
-llm_wiki/
-
 # Claude Code 本地状态
 .claude/
 
