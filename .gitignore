@@ -19,5 +19,8 @@ pipeline/logs/
 # 论文 PDF 本地档案（二进制不入 git）
 raw/arxiv/pdf/
 
+# digest 原子写的临时文件（异常残留，下次运行自愈覆盖）
+*.md.tmp
+
 # macOS
 .DS_Store
