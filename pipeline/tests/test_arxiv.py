@@ -3,12 +3,14 @@ import pytest
 import respx
 from httpx import Response
 from pathlib import Path
+from urllib.parse import unquote
 
 import pipeline.sources.arxiv as arxiv_mod
 from pipeline.config import Keyword, Topics
 from pipeline.sources.arxiv import (
     ArxivFetchError,
     build_query,
+    fetch_by_id,
     fetch_window,
     parse_atom,
 )
@@ -73,3 +75,33 @@ def test_fetch_window_malformed_xml_degrades_to_fetch_error(monkeypatch):
         return_value=Response(200, text="<feed>truncated"))
     with pytest.raises(ArxivFetchError):
         fetch_window(httpx.Client(), TOPICS, "202610290000", "202610312359")
+
+
+@respx.mock
+def test_fetch_by_id_queries_id_list(monkeypatch):
+    _no_sleep(monkeypatch)
+    route = respx.get("https://export.arxiv.org/api/query")
+    route.mock(return_value=Response(200, text=FIXTURE.text))
+    items = fetch_by_id(httpx.Client(), ["2610.11111", "2610.22222"])
+    assert len(items) == 2
+    assert items[0].id == "arxiv:2610.11111"
+    url = unquote(str(route.calls.last.request.url))  # httpx 会把逗号编码为 %2C
+    assert "id_list=2610.11111,2610.22222" in url
+    assert "max_results=2" in url
+
+
+@respx.mock
+def test_fetch_by_id_empty_ids_no_request(monkeypatch):
+    _no_sleep(monkeypatch)
+    route = respx.get("https://export.arxiv.org/api/query").mock()
+    assert fetch_by_id(httpx.Client(), []) == []
+    assert not route.called
+
+
+@respx.mock
+def test_fetch_by_id_malformed_raises(monkeypatch):
+    _no_sleep(monkeypatch)
+    respx.get("https://export.arxiv.org/api/query").mock(
+        return_value=Response(200, text="<feed>truncated"))
+    with pytest.raises(ArxivFetchError):
+        fetch_by_id(httpx.Client(), ["2610.11111"])

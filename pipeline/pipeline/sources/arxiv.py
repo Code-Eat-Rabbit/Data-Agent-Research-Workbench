@@ -81,6 +81,22 @@ def fetch_window(client: httpx.Client, topics: Topics,
     return collected
 
 
+def fetch_by_id(client: httpx.Client, ids: list[str]) -> list[Item]:
+    """按 arxiv id 批量抓元数据（id_list 单请求，冷启动规模不分页）。
+
+    缺失的 id 不在返回中，由调用方对比请求列表检测。
+    """
+    if not ids:
+        return []
+    params = {"id_list": ",".join(ids), "max_results": str(len(ids))}
+    body = _get_with_retry(client, params)
+    try:
+        return parse_atom(body)
+    except ET.ParseError as exc:
+        log.warning("arXiv id_list 响应 XML 畸形：%s", exc)
+        raise ArxivFetchError(f"malformed atom: {exc}") from exc
+
+
 def _get_with_retry(client: httpx.Client, params: dict) -> str:
     delay = 2.0
     for attempt in range(1, RETRY_ATTEMPTS + 1):
