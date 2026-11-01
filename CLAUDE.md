@@ -89,7 +89,7 @@ created: 2026-11-01
 
 ## 6. 会话提醒（硬性指令）
 
-每次会话开始：检查账本 `status=digested` 且 `score>=8` 的条数（与 §4 步骤 1 口径一致）；若 > 0，首条回复主动报告："有 N 篇高分论文待沉淀（最近 digest：raw/daily/{最新日期}.md）"。中低分条目仅入册不提醒（升格通道按需处理）。
+每次会话开始：检查账本 `status=digested` 且 `score>=8` 的条数（与 §4 步骤 1 口径一致）；若 > 0，首条回复主动报告："有 N 篇高分论文待沉淀（最近 digest：raw/daily/{最新日期}.md）"。中低分条目仅入册不提醒（升格通道按需处理）。此检查由 `.claude/hooks/session_reminder.py`（SessionStart hook）确定性注入提醒文本，模型看到注入后按 §4 报告并等确认。
 
 ## 7. 升格通道
 
