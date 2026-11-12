@@ -22,3 +22,10 @@
 {"id": "arxiv:2512.14277", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
 {"id": "arxiv:2304.11015", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
 {"id": "arxiv:2405.16755", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
+{"id": "arxiv:2611.03551", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2611.03298", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2611.02484", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2611.02314", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2611.05709", "date_seen": "2026-11-05", "score": 8, "status": "digested", "has_pdf": true, "version": "v1"}
+{"id": "arxiv:2611.04318", "date_seen": "2026-11-05", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2611.12114", "date_seen": "2026-11-11", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
