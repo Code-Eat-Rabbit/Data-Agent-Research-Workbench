@@ -24,3 +24,5 @@
 ## [2026-11-01] ingest | SPARQL-LLM: Real-Time SPARQL Query Generation from Natural Language Questions
 ## [2026-11-01] ingest | From Text to DSL: Evaluating Grammar-Based Model Generation Using Open LLMs
 ## [2026-11-01] ingest | GROUND: Reducing Hallucinations in LLM-Based Enterprise Analytics Through Governed Semantic Definitions
+
+## [2026-11-12] ingest | Agents, Think Only When it Helps

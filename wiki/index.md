@@ -29,6 +29,7 @@
 | 2512.14277 | SPARQL-LLM: Real-Time SPARQL Query Generation from Natural Language Questions | 9 | 2026-11-01 | text-to-sparql |
 | 2605.15865 | From Text to DSL: Evaluating Grammar-Based Model Generation Using Open LLMs | 9 | 2026-11-01 | text-to-dsl |
 | 2608.26157 | GROUND: Reducing Hallucinations in LLM-Based Enterprise Analytics Through Governed Semantic Definitions | 9 | 2026-11-01 | semantic-layer, text-to-sql |
+| 2611.05709 | Agents, Think Only When it Helps | 8 | 2026-11-12 | agent-distillation |
 
 ## Concepts
 
@@ -42,3 +43,4 @@
 | semantic-layer | semantic-layer | 2026-11-01 | 1 |
 | text-to-dsl | text-to-dsl | 2026-11-01 | 1 |
 | text-to-sparql | text-to-sparql | 2026-11-01 | 1 |
+| agent-distillation | agent-distillation | 2026-11-12 | 1 |
