@@ -30,17 +30,23 @@
 | 2605.15865 | From Text to DSL: Evaluating Grammar-Based Model Generation Using Open LLMs | 9 | 2026-11-01 | text-to-dsl |
 | 2608.26157 | GROUND: Reducing Hallucinations in LLM-Based Enterprise Analytics Through Governed Semantic Definitions | 9 | 2026-11-01 | semantic-layer, text-to-sql |
 | 2611.05709 | Agents, Think Only When it Helps | 8 | 2026-11-12 | agent-distillation |
+| 2410.07331 | DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
+| 2407.06423 | InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
+| 2603.20576 | Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents | 9 | 2026-11-22 | agent-benchmark, ai-db-integration |
+| 2607.01647 | AgenticDataBench: A Comprehensive Benchmark for Data Agents | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
+| 2601.13591 | DSAEval: Evaluating Data Science Agents on a Wide Range of Real-World Data Science Problems | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
+| 2611.20976 | Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning | 8 | 2026-11-22 | semantic-layer, text-to-sql |
 
 ## Concepts
 
 | slug | 标题 | 创建日期 | 论文数 |
 |---|---|---|---|
-| text-to-sql | text-to-SQL | 2026-11-01 | 14 |
-| agent-benchmark | agent-benchmark | 2026-11-01 | 8 |
-| data-science-agent | data-science-agent | 2026-11-01 | 7 |
+| text-to-sql | text-to-SQL | 2026-11-01 | 15 |
+| agent-benchmark | agent-benchmark | 2026-11-01 | 13 |
+| data-science-agent | data-science-agent | 2026-11-01 | 11 |
 | schema-linking | schema-linking | 2026-11-01 | 5 |
-| ai-db-integration | ai-db-integration | 2026-11-01 | 1 |
-| semantic-layer | semantic-layer | 2026-11-01 | 1 |
+| ai-db-integration | ai-db-integration | 2026-11-01 | 2 |
+| semantic-layer | semantic-layer | 2026-11-01 | 2 |
 | text-to-dsl | text-to-dsl | 2026-11-01 | 1 |
 | text-to-sparql | text-to-sparql | 2026-11-01 | 1 |
 | agent-distillation | agent-distillation | 2026-11-12 | 1 |

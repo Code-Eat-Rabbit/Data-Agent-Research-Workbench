@@ -26,3 +26,9 @@
 ## [2026-11-01] ingest | GROUND: Reducing Hallucinations in LLM-Based Enterprise Analytics Through Governed Semantic Definitions
 
 ## [2026-11-12] ingest | Agents, Think Only When it Helps
+## [2026-11-22] ingest | DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models
+## [2026-11-22] ingest | InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation
+## [2026-11-22] ingest | Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents
+## [2026-11-22] ingest | AgenticDataBench: A Comprehensive Benchmark for Data Agents
+## [2026-11-22] ingest | DSAEval: Evaluating Data Science Agents on a Wide Range of Real-World Data Science Problems
+## [2026-11-22] ingest | Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning
