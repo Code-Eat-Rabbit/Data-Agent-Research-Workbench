@@ -49,9 +49,9 @@ class DeepSeekClient:
     """薄封装 DeepSeek chat/completions，JSON 模式 + 非法输出重试一次。"""
 
     def __init__(self, client: httpx.Client | None = None):
-        self.url = os.environ.get("DEEPSEEK_API_URL", "https://api.deepseek.com").rstrip("/")
-        self.model = os.environ.get("DEEPSEEK_API_MODEL", "deepseek-chat")
-        self.key = os.environ.get("DEEPSEEK_API_KEY", "")
+        self.url = os.environ.get("DEEPSEEK_API_URL", "https://api.deepseek.com").strip().rstrip("/")
+        self.model = os.environ.get("DEEPSEEK_API_MODEL", "deepseek-chat").strip()
+        self.key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         self._client = client or httpx.Client(timeout=180)
 
     def chat_json(self, system: str, user: str):

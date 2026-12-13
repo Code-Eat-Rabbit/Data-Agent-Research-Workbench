@@ -96,3 +96,13 @@ def test_stage1_skips_non_iterable_results(monkeypatch):
         def chat_json(self, system, user):
             return {"results": 3}
     assert stage1(FakeLLM(), [_item(1)]) == {}
+
+
+@respx.mock
+def test_client_strips_env_whitespace(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "  sk-test\n")
+    monkeypatch.setenv("DEEPSEEK_API_URL", " https://api.deepseek.com/ \n")
+    monkeypatch.setenv("DEEPSEEK_API_MODEL", " deepseek-chat\n")
+    route = respx.post(CHAT_URL).mock(return_value=_resp('{"ok": true}'))
+    assert DeepSeekClient().chat_json("s", "u") == {"ok": True}
+    assert route.calls[0].request.headers["Authorization"] == "Bearer sk-test"
