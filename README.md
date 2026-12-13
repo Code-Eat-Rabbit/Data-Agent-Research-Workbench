@@ -12,6 +12,22 @@
 |---:|---:|---:|---:|
 | 65 | 6 | 34 | 34 |
 
+## 研究知识库
+
+[完整论文与主题索引](wiki/index.md)
+
+**研究主题**
+
+[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
+
+**最近整理的论文**
+
+- [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
+- [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
+- [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](wiki/papers/2611.31190.md)
+- [Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL](wiki/papers/2611.29930.md)
+- [Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning](wiki/papers/2611.20976.md)
+
 ## 每日论文更新
 
 ### 2026-12-10 · 新增 3 篇 · 精选 0 篇
@@ -20,9 +36,9 @@
 
 <details><summary>其他论文与未评分条目（3 篇）</summary>
 
-- 未评分 · [Verified Automation of Input/Output Logics with Constraints and Norm Preferences](https://arxiv.org/abs/2612.14040)
-- 未评分 · [MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data](https://arxiv.org/abs/2612.12986)
-- 未评分 · [Recoverable Context Compression for Long-Horizon LLM Agents](https://arxiv.org/abs/2612.12493)
+- 未评分 · Verified Automation of Input/Output Logics with Constraints and Norm Preferences · [arXiv](https://arxiv.org/abs/2612.14040) · [Wiki 摘要](wiki/papers/digests/2612.14040.md)
+- 未评分 · MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data · [arXiv](https://arxiv.org/abs/2612.12986) · [Wiki 摘要](wiki/papers/digests/2612.12986.md)
+- 未评分 · Recoverable Context Compression for Long-Horizon LLM Agents · [arXiv](https://arxiv.org/abs/2612.12493) · [Wiki 摘要](wiki/papers/digests/2612.12493.md)
 
 </details>
 
@@ -30,14 +46,14 @@
 
 [日报](raw/daily/2026-12-09.md)
 
-**★ 8/10** · [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](https://arxiv.org/abs/2612.10222)
+**★ 8/10** · Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · [arXiv](https://arxiv.org/abs/2612.10222) · [Wiki 分析](wiki/papers/2612.10222.md)
 
 介绍字节跳动部署的合同引导大数据智能体，通过证据、计划和结果合同及 Pacta DSL 提升诊断准确性和任务闭环验证。
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL](https://arxiv.org/abs/2612.11688) | GEX 与复现基准的误差约 1 点，对检索策略效应估计的平均绝对误差仅 1.2 点，优于 EX 的 4.9 点。 |
-| 7 | [OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data](https://arxiv.org/abs/2612.10226) | 黄金本体使每个求解器提升 8.2-13.2 点，但自动构建本体最高客观分 0.59 且下游无显著收益，物理质量和连接精度低时产生负迁移。 |
+| 7 | Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL · [arXiv](https://arxiv.org/abs/2612.11688) · [Wiki 速览](wiki/papers/digests/2612.11688.md) | GEX 与复现基准的误差约 1 点，对检索策略效应估计的平均绝对误差仅 1.2 点，优于 EX 的 4.9 点。 |
+| 7 | OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data · [arXiv](https://arxiv.org/abs/2612.10226) · [Wiki 速览](wiki/papers/digests/2612.10226.md) | 黄金本体使每个求解器提升 8.2-13.2 点，但自动构建本体最高客观分 0.59 且下游无显著收益，物理质量和连接精度低时产生负迁移。 |
 
 ### 2026-12-05 · 新增 2 篇 · 精选 0 篇
 
@@ -45,8 +61,8 @@
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement](https://arxiv.org/abs/2612.05176) | 在四个 LLM、两个通用和一个临床基准上，SQLConsensus 平均将 AUROC 比最强基线提高 7.0 个点，在 16 个设置中 14 个高置信度查询中错误最少。 |
-| 7 | [MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness](https://arxiv.org/abs/2612.05041) | 14 个开源模型的决策对表面歧义不敏感，但在信息缺失时往往不提问就行动；在四种匹配版本上微调可大幅消除该失败。 |
+| 7 | SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement · [arXiv](https://arxiv.org/abs/2612.05176) · [Wiki 速览](wiki/papers/digests/2612.05176.md) | 在四个 LLM、两个通用和一个临床基准上，SQLConsensus 平均将 AUROC 比最强基线提高 7.0 个点，在 16 个设置中 14 个高置信度查询中错误最少。 |
+| 7 | MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness · [arXiv](https://arxiv.org/abs/2612.05041) · [Wiki 速览](wiki/papers/digests/2612.05041.md) | 14 个开源模型的决策对表面歧义不敏感，但在信息缺失时往往不提问就行动；在四种匹配版本上微调可大幅消除该失败。 |
 
 ### 2026-12-04 · 新增 1 篇 · 精选 0 篇
 
@@ -54,23 +70,23 @@
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools](https://arxiv.org/abs/2612.04866) | 几乎全部模型和任务组合均出现知识-行动差距，表格问答最严重，算术任务不存在；差距随模型规模缩小但未消失，且被忽略的损坏信号仍可从模型残差流中线性解码。 |
+| 7 | When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools · [arXiv](https://arxiv.org/abs/2612.04866) · [Wiki 速览](wiki/papers/digests/2612.04866.md) | 几乎全部模型和任务组合均出现知识-行动差距，表格问答最严重，算术任务不存在；差距随模型规模缩小但未消失，且被忽略的损坏信号仍可从模型残差流中线性解码。 |
 
 ### 2026-12-03 · 新增 3 篇 · 精选 1 篇
 
 [日报](raw/daily/2026-12-03.md)
 
-**★ 8/10** · [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](https://arxiv.org/abs/2612.01077)
+**★ 8/10** · What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models · [arXiv](https://arxiv.org/abs/2612.01077) · [Wiki 分析](wiki/papers/2612.01077.md)
 
 系统综述了概念瓶颈模型的研究现状、挑战与未来方向，并提出统一分类法。
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [From Enterprise Pipelines to Agent Context: Distilling Compact Models for Schema Lineage](https://arxiv.org/abs/2612.00941) | 7B 模型达到 GPT-4o 级别的 pipeline-macro SLiCE，且提供 lineage 给 text-to-SQL 智能体后执行准确率从 27.4% 提升至 75.0%。 |
+| 7 | From Enterprise Pipelines to Agent Context: Distilling Compact Models for Schema Lineage · [arXiv](https://arxiv.org/abs/2612.00941) · [Wiki 速览](wiki/papers/digests/2612.00941.md) | 7B 模型达到 GPT-4o 级别的 pipeline-macro SLiCE，且提供 lineage 给 text-to-SQL 智能体后执行准确率从 27.4% 提升至 75.0%。 |
 
 <details><summary>其他论文与未评分条目（1 篇）</summary>
 
-- 5/10 · [SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations](https://arxiv.org/abs/2612.00963) — 提出 SmartGridBench，用于评估智能电网变压器运维中基于 MCP 的工业智能体。
+- 5/10 · SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations · [arXiv](https://arxiv.org/abs/2612.00963) · [Wiki 速览](wiki/papers/digests/2612.00963.md) — 提出 SmartGridBench，用于评估智能电网变压器运维中基于 MCP 的工业智能体。
 
 </details>
 
@@ -80,12 +96,12 @@
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [An Information-Theoretic Analysis of Information Hiding in Semantic Communication](https://arxiv.org/abs/2611.34550) | 给出单字母容量公式，证明可达性与逆定理，并表明语义隐藏容量与经典容量存在端点夹逼关系。 |
-| 7 | [Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL](https://arxiv.org/abs/2611.34363) | 严格形式显著降低错误奖励和奖励黑客比例且不误拒正确查询，但均值形式在训练中未提升域内准确率，Spider上提升1.6分。 |
+| 7 | An Information-Theoretic Analysis of Information Hiding in Semantic Communication · [arXiv](https://arxiv.org/abs/2611.34550) · [Wiki 速览](wiki/papers/digests/2611.34550.md) | 给出单字母容量公式，证明可达性与逆定理，并表明语义隐藏容量与经典容量存在端点夹逼关系。 |
+| 7 | Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL · [arXiv](https://arxiv.org/abs/2611.34363) · [Wiki 速览](wiki/papers/digests/2611.34363.md) | 严格形式显著降低错误奖励和奖励黑客比例且不误拒正确查询，但均值形式在训练中未提升域内准确率，Spider上提升1.6分。 |
 
 <details><summary>其他论文与未评分条目（1 篇）</summary>
 
-- 5/10 · [Data Agents Need a Map: Evolving, Demand-Driven Knowledge of Large Collections](https://arxiv.org/abs/2611.33763) — 提出构建持续演化的语义地图（atlas）来持久化数据代理工作流所需知识。
+- 5/10 · Data Agents Need a Map: Evolving, Demand-Driven Knowledge of Large Collections · [arXiv](https://arxiv.org/abs/2611.33763) · [Wiki 速览](wiki/papers/digests/2611.33763.md) — 提出构建持续演化的语义地图（atlas）来持久化数据代理工作流所需知识。
 
 </details>
 
@@ -95,9 +111,9 @@
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | [RubikSQL-HB: Agentic Text-to-SQL with Knowledge in the Loop](https://arxiv.org/abs/2611.32772) | 在BIRD Mini-Dev上达到75.2%执行准确率，超过选择基线和投票，证明知识接口和裁决有效。 |
-| 7 | [A Text-to-SQL Benchmark for Official Statistics](https://arxiv.org/abs/2611.32646) | 评估多种最先进LLM发现它们难以正确回答，表明该基准具有挑战性，需要外部知识。 |
-| 7 | [TableRouter: Query-Aware Evidence Construction for Long-Table Question Answering](https://arxiv.org/abs/2611.32006) | 在多个LLM和基准上优于基线，准确率提升1.2-18.3点，FLOPs减少77-95%，证明信息表示重要性。 |
+| 7 | RubikSQL-HB: Agentic Text-to-SQL with Knowledge in the Loop · [arXiv](https://arxiv.org/abs/2611.32772) · [Wiki 速览](wiki/papers/digests/2611.32772.md) | 在BIRD Mini-Dev上达到75.2%执行准确率，超过选择基线和投票，证明知识接口和裁决有效。 |
+| 7 | A Text-to-SQL Benchmark for Official Statistics · [arXiv](https://arxiv.org/abs/2611.32646) · [Wiki 速览](wiki/papers/digests/2611.32646.md) | 评估多种最先进LLM发现它们难以正确回答，表明该基准具有挑战性，需要外部知识。 |
+| 7 | TableRouter: Query-Aware Evidence Construction for Long-Table Question Answering · [arXiv](https://arxiv.org/abs/2611.32006) · [Wiki 速览](wiki/papers/digests/2611.32006.md) | 在多个LLM和基准上优于基线，准确率提升1.2-18.3点，FLOPs减少77-95%，证明信息表示重要性。 |
 
 ## 历史归档
 

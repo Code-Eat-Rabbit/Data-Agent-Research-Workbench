@@ -57,6 +57,6 @@ concepts: ["[[text-to-sql]]", "[[semantic-layer]]"]
 
 论文卡的 concepts 决定归属。关键论文区可留空，合并后自动补齐，也可编辑 `- [[2612.10222]] — 一句话说明价值`。移除主题关联时同步检查并删除对应评语，避免误删人工分析。主题综述和开放问题由贡献者维护。
 
-无需提交自动生成的 README 区块、月度归档、Wiki 索引和账本。合并后检查 Maintain research 的结果。旧的 wiki/log.md 仅留作历史记录，新变更以 Git 提交和 PR 为准。
+无需提交自动生成的 README 区块、月度归档、Wiki 索引、`wiki/papers/digests/` 速览和账本。更正速览请修改对应日报或推荐存档，新增整理后的知识卡请提交到 `wiki/papers/<id>.md`。合并后检查 Maintain research 的结果。旧的 wiki/log.md 仅留作历史记录，新变更以 Git 提交和 PR 为准。
 
 本地验证命令见 [README](README.md)。PR 检查无模型密钥，离线运行。若合并后的网络任务失败，可手动重跑 Maintain research。

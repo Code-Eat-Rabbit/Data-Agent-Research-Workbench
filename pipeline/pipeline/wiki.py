@@ -27,10 +27,16 @@ def _pages(folder, kind, sections):
     return pages
 
 
-def sync_wiki(repo, *, check=False):
+def load_wiki(repo):
     wiki = repo / "wiki"
     papers = _pages(wiki / "papers", "paper", ["TL;DR", "问题", "方法管线", "实验", "局限", "链接"])
     concepts = _pages(wiki / "concepts", "concept", ["定义", "当前认识", "关键论文", "开放问题"])
+    return papers, concepts
+
+
+def sync_wiki(repo, *, check=False):
+    wiki = repo / "wiki"
+    papers, concepts = load_wiki(repo)
     path = repo / "raw/arxiv/index.jsonl"
     ledger = load_ledger(path)
     if len(ledger) != len(path.read_text().splitlines()):

@@ -32,6 +32,26 @@ def test_rebuild_history(research):
     assert home == (research / "README.md").read_text()
 
 
+def test_readme_wiki_index_and_paper_links(research):
+    concept = research / "wiki/concepts/text-to-sql.md"
+    concept.write_text(concept.read_text().replace("title: text-to-SQL", "title: SQL 生成"))
+    build_readme(research, 8)
+
+    home = (research / "README.md").read_text()
+    overview, daily = home.split("## 每日论文更新", 1)
+    assert "[SQL 生成](wiki/concepts/text-to-sql.md)" in overview
+    assert "(wiki/papers/2612.10222.md)" in overview
+    assert "[arXiv](https://arxiv.org/abs/2612.10222) · [Wiki 分析](wiki/papers/2612.10222.md)" in daily
+    assert "[Wiki 速览](wiki/papers/digests/2612.11688.md)" in daily
+
+    archive = (research / "archive/2026-12.md").read_text()
+    assert "[Wiki 摘要](../wiki/papers/digests/2612.14040.md)" in archive
+    pages = research / "wiki/papers/digests"
+    assert "**结论**：GEX" in (pages / "2612.11688.md").read_text()
+    assert "未评分 · 原始摘要" in (pages / "2612.14040.md").read_text()
+    assert "Isabelle/HOL" in (pages / "2612.14040.md").read_text()
+
+
 def test_wiki_links_and_status(research):
     concept = research / "wiki/concepts/text-to-sql.md"
     text = concept.read_text()

@@ -48,7 +48,7 @@ jobs:
           uv run --project pipeline --locked pipeline "$COMMAND"
       - name: Publish changed research files
         run: |
-          git add -- README.md archive raw/daily raw/seeds raw/arxiv/index.jsonl wiki/index.md wiki/concepts
+          git add -- README.md archive raw/daily raw/seeds raw/arxiv/index.jsonl wiki/index.md wiki/concepts wiki/papers
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
