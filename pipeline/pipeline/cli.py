@@ -11,6 +11,7 @@ from .config import load_sources, load_topics
 from .runner import run_day
 from .seeds import load_seeds, process_seeds
 from .wiki import sync_wiki
+from .wiki_ingest import ingest_pending_wiki
 from .readme import build_readme
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -89,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
         while d <= today:
             run_day(REPO_ROOT, topics, as_of=d)
             d += timedelta(days=1)
+    if args.cmd != "readme":
+        try:
+            ingest_pending_wiki(REPO_ROOT, topics, today)
+        except Exception:
+            log.exception("自动 Wiki 沉淀失败，继续同步索引")
     sync_wiki(REPO_ROOT)
     build_readme(REPO_ROOT, topics.deep_dive_threshold)
     return 0
