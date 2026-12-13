@@ -36,17 +36,24 @@
 | 2607.01647 | AgenticDataBench: A Comprehensive Benchmark for Data Agents | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
 | 2601.13591 | DSAEval: Evaluating Data Science Agents on a Wide Range of Real-World Data Science Problems | 9 | 2026-11-22 | data-science-agent, agent-benchmark |
 | 2611.20976 | Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning | 8 | 2026-11-22 | semantic-layer, text-to-sql |
+| 2611.31190 | Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL | 8 | 2026-12-13 | text-to-sql, confidence-estimation |
+| 2611.29930 | Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL | 8 | 2026-12-13 | text-to-sql, rl-reward-design |
+| 2612.01077 | What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models | 8 | 2026-12-13 | concept-bottleneck-model |
+| 2612.10222 | Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes | 8 | 2026-12-13 | text-to-sql, semantic-layer, ai-db-integration |
 
 ## Concepts
 
 | slug | 标题 | 创建日期 | 论文数 |
 |---|---|---|---|
-| text-to-sql | text-to-SQL | 2026-11-01 | 15 |
+| text-to-sql | text-to-SQL | 2026-11-01 | 18 |
 | agent-benchmark | agent-benchmark | 2026-11-01 | 13 |
 | data-science-agent | data-science-agent | 2026-11-01 | 11 |
 | schema-linking | schema-linking | 2026-11-01 | 5 |
-| ai-db-integration | ai-db-integration | 2026-11-01 | 2 |
-| semantic-layer | semantic-layer | 2026-11-01 | 2 |
+| ai-db-integration | ai-db-integration | 2026-11-01 | 3 |
+| semantic-layer | semantic-layer | 2026-11-01 | 3 |
 | text-to-dsl | text-to-dsl | 2026-11-01 | 1 |
 | text-to-sparql | text-to-sparql | 2026-11-01 | 1 |
 | agent-distillation | agent-distillation | 2026-11-12 | 1 |
+| confidence-estimation | confidence-estimation | 2026-12-13 | 1 |
+| rl-reward-design | rl-reward-design | 2026-12-13 | 1 |
+| concept-bottleneck-model | concept-bottleneck-model | 2026-12-13 | 1 |

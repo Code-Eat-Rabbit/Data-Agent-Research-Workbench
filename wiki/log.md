@@ -32,3 +32,8 @@
 ## [2026-11-22] ingest | AgenticDataBench: A Comprehensive Benchmark for Data Agents
 ## [2026-11-22] ingest | DSAEval: Evaluating Data Science Agents on a Wide Range of Real-World Data Science Problems
 ## [2026-11-22] ingest | Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning
+
+## [2026-12-13] ingest | Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL
+## [2026-12-13] ingest | Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL
+## [2026-12-13] ingest | What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models
+## [2026-12-13] ingest | Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes
