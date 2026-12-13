@@ -10,7 +10,7 @@
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 66 | 7 | 34 | 34 |
+| 66 | 7 | 34 | 35 |
 
 ## 研究知识库
 
@@ -22,11 +22,11 @@
 
 **最近整理的论文**
 
+- [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](wiki/papers/2612.16865.md)
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
 - [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
 - [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](wiki/papers/2611.31190.md)
 - [Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL](wiki/papers/2611.29930.md)
-- [Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning](wiki/papers/2611.20976.md)
 
 ## 每日论文更新
 
@@ -36,7 +36,7 @@
 
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
-| 7 | 人工推荐 · From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents · [arXiv](https://arxiv.org/abs/2612.16865) · [Wiki 速览](wiki/papers/digests/2612.16865.md) | 提出FDABench2基准，用于评估数据代理在数据空间中的学习能力。 |
+| 7 | 人工推荐 · From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents · [arXiv](https://arxiv.org/abs/2612.16865) · [Wiki 分析](wiki/papers/2612.16865.md) | 提出FDABench2基准，用于评估数据代理在数据空间中的学习能力。 |
 
 ### 2026-12-10 · 新增 3 篇 · 精选 0 篇
 
