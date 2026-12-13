@@ -113,7 +113,7 @@
 
 ## 部署与本地运行
 
-1. 在 GitHub 仓库的 Settings → Secrets and variables → Actions 添加仓库密钥 `DEEPSEEK_API_KEY`。自定义服务时再设置 `DEEPSEEK_API_URL` 和 `DEEPSEEK_API_MODEL`。请勿提交本地 `.env`。
+1. 在 GitHub 仓库的 Settings → Secrets and variables → Actions → Secrets 添加仓库密钥 `DEEPSEEK_API_KEY`。切换接口或模型时，在同一页的 Variables → New repository variable 设置 `DEEPSEEK_API_URL` 或 `DEEPSEEK_API_MODEL`。未设置时分别使用 `https://api.deepseek.com` 和 `deepseek-chat`。请勿提交本地 `.env`。
 2. 启用 Actions，确认工作流有权写入 `main`。在 Actions → Daily papers 选择 Run workflow，检查日报和首页提交。成功后再停用旧的本机任务，避免重复计费。
 3. 使用 Python 3.12+ 与 uv。在仓库根目录执行以下命令。
 
