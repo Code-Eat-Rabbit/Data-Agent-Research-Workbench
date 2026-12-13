@@ -2,7 +2,7 @@ import httpx
 import respx
 from httpx import Response
 
-from pipeline.enrich import DeepDive, deep_dive, download_pdf, extract_text, fetch_html
+from pipeline.enrich import DeepDive, deep_dive, extract_text, fetch_html
 from pipeline.sources.base import Item
 
 
@@ -29,23 +29,6 @@ def test_fetch_html_ok():
     respx.get("https://arxiv.org/html/2610.11111").mock(
         return_value=Response(200, text="<p>full text</p>"))
     assert fetch_html(httpx.Client(), "2610.11111") == "<p>full text</p>"
-
-
-@respx.mock
-def test_download_pdf_writes_file(tmp_path):
-    respx.get("https://arxiv.org/pdf/2610.11111").mock(
-        return_value=Response(200, content=b"%PDF-1.4 fake"))
-    dest = tmp_path / "raw/arxiv/pdf/2026-10/2610.11111.pdf"
-    assert download_pdf(httpx.Client(), "2610.11111", dest) is True
-    assert dest.read_bytes().startswith(b"%PDF")
-
-
-@respx.mock
-def test_download_pdf_non_200_returns_false(tmp_path):
-    respx.get("https://arxiv.org/pdf/2610.11111").mock(return_value=Response(403))
-    dest = tmp_path / "x.pdf"
-    assert download_pdf(httpx.Client(), "2610.11111", dest) is False
-    assert not dest.exists()
 
 
 class FakeLLM:

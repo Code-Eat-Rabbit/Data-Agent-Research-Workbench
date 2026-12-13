@@ -13,7 +13,6 @@ class EntryView:
     item: Item
     stage1: Stage1 | None
     dive: DeepDive | None
-    pdf_path: str | None
 
 
 def _join_list(value) -> str:
@@ -42,23 +41,24 @@ def _cell(value) -> str:
 
 
 def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
-                  note: str | None = None, title: str | None = None) -> str:
+                  note: str | None = None, title: str | None = None, *, seeds: bool = False) -> str:
     """title：None=默认日报标题；具体字符串=自定义标题；""=省略标题行（追加批次用）。"""
-    high = [v for v in views if v.stage1 and v.stage1.score >= deep_threshold]
-    mid = [v for v in views if v.stage1 and MID_FLOOR <= v.stage1.score < deep_threshold]
-    low = [v for v in views if not v.stage1 or v.stage1.score < MID_FLOOR]
+    high = [v for v in views if v.stage1 and (seeds or v.stage1.score >= deep_threshold)]
+    mid = [] if seeds else [v for v in views if v.stage1 and MID_FLOOR <= v.stage1.score < deep_threshold]
+    low = [] if seeds else [v for v in views if not v.stage1 or v.stage1.score < min(MID_FLOOR, deep_threshold)]
 
     if title is None:
         title = f"# arXiv 日报 · {date_str}"
     lines: list[str] = []
     if title:
         lines += [title, ""]
-    lines.append(f"- 收录 {len(views)} 篇：高分 {len(high)} / 中分 {len(mid)} / 低分 {len(low)}")
+    if not seeds:
+        lines.append(f"- 收录 {len(views)} 篇：高分 {len(high)} / 中分 {len(mid)} / 低分 {len(low)}")
     if note:
         lines.append(f"- **注意**：{note}")
     lines.append("")
 
-    lines.append(f"## 高分深挖区（score ≥ {deep_threshold}）")
+    lines.append("## 人工推荐深挖" if seeds else f"## 高分深挖区（score ≥ {deep_threshold}）")
     lines.append("")
     if not high:
         lines.append("（今日无高分篇）")
@@ -68,7 +68,7 @@ def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
         lines.append(f"### [{s1.score}] {it.title}")
         authors = ", ".join(it.authors[:6]) + (" 等" if len(it.authors) > 6 else "")
         lines.append(f"**作者**：{authors} · **链接**：{it.url} · "
-                     f"**PDF**：{v.pdf_path or '未落盘'} · **版本**：{it.version or '—'}")
+                     f"**版本**：{it.version or '—'}")
         lines.append("")
         lines.append(f"**速览**：{_val(s1.tldr)}")
         lines.append("")
@@ -94,6 +94,9 @@ def render_digest(date_str: str, views: list[EntryView], deep_threshold: int,
         else:
             lines.append("（深挖降级：仅速览）")
         lines.append("")
+
+    if seeds:
+        return "\n".join(lines)
 
     lines.append(f"## 中分速览区（{MID_FLOOR} – {deep_threshold - 1}）")
     lines.append("")

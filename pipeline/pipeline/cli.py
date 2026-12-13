@@ -1,14 +1,17 @@
-"""CLI 入口：pipeline run / pipeline backfill。"""
+"""CLI 入口：采集、补录与离线维护。"""
 
 import argparse
 import logging
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .config import load_sources, load_topics
 from .runner import run_day
-from .seeds import process_inbox
+from .seeds import load_seeds, process_seeds
+from .wiki import sync_wiki
+from .readme import build_readme
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -48,6 +51,9 @@ def main(argv: list[str] | None = None) -> int:
                                      description="data agent 工作台 arXiv 流水线")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run", help="日常：滑动窗口抓取 + 全流程")
+    sub.add_parser("maintain", help="处理推荐并同步知识库及首页")
+    sub.add_parser("readme", help="离线同步知识库、首页及月度归档")
+    sub.add_parser("check", help="校验配置和知识库")
     bf = sub.add_parser("backfill", help="回填：初始建库或补漏")
     group = bf.add_mutually_exclusive_group(required=True)
     group.add_argument("--days", type=_positive_int, help="回填最近 N 天")
@@ -63,19 +69,28 @@ def main(argv: list[str] | None = None) -> int:
         log.error("config/sources.yaml 未启用 arxiv 源")
         return 1
 
-    process_inbox(REPO_ROOT, topics)
+    load_seeds(REPO_ROOT)
+    if args.cmd == "check":
+        sync_wiki(REPO_ROOT, check=True)
+        return 0
 
+    today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    if args.cmd != "readme":
+        try:
+            process_seeds(REPO_ROOT, topics, today)
+        except Exception:
+            if args.cmd == "maintain":
+                raise
+            log.exception("补录失败，保留待重试，继续采集日报")
     if args.cmd == "run":
-        run_day(REPO_ROOT, topics)
-    else:
-        if args.days is not None:
-            start = date.today() - timedelta(days=args.days - 1)
-        else:
-            start = args.since
-        d = start
-        while d <= date.today():
+        run_day(REPO_ROOT, topics, as_of=today)
+    elif args.cmd == "backfill":
+        d = args.since or today - timedelta(days=args.days - 1)
+        while d <= today:
             run_day(REPO_ROOT, topics, as_of=d)
             d += timedelta(days=1)
+    sync_wiki(REPO_ROOT)
+    build_readme(REPO_ROOT, topics.deep_dive_threshold)
     return 0
 
 

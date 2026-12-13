@@ -1,10 +1,7 @@
 # 凭据（绝不入库）
 .env
 
-# Claude Code 本地状态（settings.local.json 等）；settings.json 与 hooks/ 入库共享
-.claude/*
-!.claude/settings.json
-!.claude/hooks/
+.claude/
 
 # Python 运行时产物
 __pycache__/
@@ -14,7 +11,7 @@ __pycache__/
 # 流水线运行日志
 pipeline/logs/
 
-# 论文 PDF 本地档案（二进制不入 git）
+# 旧版本地缓存
 raw/arxiv/pdf/
 
 # digest 原子写的临时文件（异常残留，下次运行自愈覆盖）
@@ -23,5 +20,5 @@ raw/arxiv/pdf/
 # macOS
 .DS_Store
 
-# 种子收件箱（本地待办，不入 git）
+# 旧版本地收件箱
 raw/inbox.txt

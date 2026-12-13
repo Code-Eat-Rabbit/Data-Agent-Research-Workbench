@@ -3,13 +3,13 @@ from pipeline.enrich import DeepDive, Stage1
 from pipeline.sources.base import Item
 
 
-def _v(score, dive=None, pdf=None, enhanced=True):
+def _v(score, dive=None, enhanced=True):
     it = Item(id=f"arxiv:2610.0000{score}", source="arxiv", type="paper",
               title=f"论文-{score}", authors=["张三"], url=f"https://arxiv.org/abs/x{score}",
               published_date="2026-10-31", abstract="摘要原文", version="v1")
     s1 = Stage1(score=score, tldr=f"速览{score}", problem="问题", method="方法",
                 conclusion="结论", details="BIRD") if enhanced else None
-    return EntryView(item=it, stage1=s1, dive=dive, pdf_path=pdf)
+    return EntryView(item=it, stage1=s1, dive=dive)
 
 
 def test_digest_tiers_and_pending_list():
@@ -18,8 +18,7 @@ def test_digest_tiers_and_pending_list():
                             key_techniques=["KT"], experiment_setup={"datasets": "BIRD"},
                             code_links=["https://github.com/x/y"],
                             assumptions_and_reproduction="RP", limitations="LIM",
-                            related_differences="RD", fulltext=True),
-           pdf="raw/arxiv/pdf/2026-10/2610.00009.pdf"),
+                            related_differences="RD", fulltext=True)),
         _v(7),
         _v(3),
         _v(0, enhanced=False),  # 未增强
@@ -28,9 +27,9 @@ def test_digest_tiers_and_pending_list():
 
     assert "# arXiv 日报 · 2026-10-31" in md
     assert "高分 1 / 中分 1 / 低分 2" in md
-    # 高分区：展开 + 深挖折叠 + PDF 路径 + 待沉淀
+    # 高分区：展开 + 深挖折叠 + 待沉淀
     assert "### [9] 论文-9" in md
-    assert "raw/arxiv/pdf/2026-10/2610.00009.pdf" in md
+    assert "PDF" not in md
     assert "<details><summary>深挖全文</summary>" in md
     assert "方法管线**：MP" in md
     assert "datasets: BIRD" in md
@@ -79,7 +78,7 @@ def test_digest_mid_table_escapes_pipes_and_newlines():
     it = Item(id="arxiv:2610.7777", source="arxiv", type="paper",
               title="管道论文", authors=["张三"], url="https://arxiv.org/abs/x7",
               published_date="2026-10-31", abstract="摘要", version="v1")
-    md = render_digest("2026-10-31", [EntryView(item=it, stage1=s1, dive=None, pdf_path=None)],
+    md = render_digest("2026-10-31", [EntryView(item=it, stage1=s1, dive=None)],
                        deep_threshold=8)
     assert r"问题\|A" in md
     assert "方法 B" in md
@@ -90,7 +89,7 @@ def _view(score=9):
     it = Item(id="arxiv:2610.00001", source="arxiv", type="paper", title="t",
               authors=[], url="u", published_date="2026-11-01",
               abstract="a", version="v1")
-    return EntryView(item=it, stage1=Stage1(score=score, tldr="x"), dive=None, pdf_path=None)
+    return EntryView(item=it, stage1=Stage1(score=score, tldr="x"), dive=None)
 
 
 def test_render_digest_default_title_unchanged():

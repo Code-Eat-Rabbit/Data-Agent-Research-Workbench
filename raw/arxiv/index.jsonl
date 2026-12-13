@@ -1,65 +1,65 @@
-{"id": "arxiv:2610.38294", "date_seen": "2026-10-30", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2305.03111", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2408.14717", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2410.20424", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2409.02038", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2511.22884", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2308.15363", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v4", "origin": "seed"}
-{"id": "arxiv:2401.05507", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2407.01725", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2411.07763", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2505.14738", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2410.06011", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2403.05307", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2608.26157", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2408.07702", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2411.00073", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2312.11242", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v6", "origin": "seed"}
-{"id": "arxiv:2506.23719", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2605.15865", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2302.05965", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2405.07467", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2512.14277", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2304.11015", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2405.16755", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2611.03551", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.03298", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.02484", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.02314", "date_seen": "2026-11-04", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.05709", "date_seen": "2026-11-05", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2611.04318", "date_seen": "2026-11-05", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.12114", "date_seen": "2026-11-11", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.14477", "date_seen": "2026-11-12", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2410.07331", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "has_pdf": true, "version": "v2", "origin": "seed"}
-{"id": "arxiv:2407.06423", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "has_pdf": true, "version": "v4", "origin": "seed"}
-{"id": "arxiv:2603.20576", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2607.01647", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "has_pdf": true, "version": "v1", "origin": "seed"}
-{"id": "arxiv:2601.13591", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "has_pdf": true, "version": "v3", "origin": "seed"}
-{"id": "arxiv:2611.17093", "date_seen": "2026-11-14", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.20979", "date_seen": "2026-11-18", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.20976", "date_seen": "2026-11-18", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2611.22333", "date_seen": "2026-11-19", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.22310", "date_seen": "2026-11-19", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.26525", "date_seen": "2026-11-21", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.31190", "date_seen": "2026-11-25", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2611.30873", "date_seen": "2026-11-25", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.30766", "date_seen": "2026-11-25", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.29930", "date_seen": "2026-11-25", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2611.32772", "date_seen": "2026-11-26", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.32646", "date_seen": "2026-11-26", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.32006", "date_seen": "2026-11-26", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.34550", "date_seen": "2026-11-27", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.34363", "date_seen": "2026-11-27", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2611.33763", "date_seen": "2026-11-27", "score": 5, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.01077", "date_seen": "2026-12-03", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2612.00963", "date_seen": "2026-12-03", "score": 5, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.00941", "date_seen": "2026-12-03", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.04866", "date_seen": "2026-12-04", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.05176", "date_seen": "2026-12-05", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.05041", "date_seen": "2026-12-05", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.11688", "date_seen": "2026-12-09", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.10226", "date_seen": "2026-12-09", "score": 7, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.10222", "date_seen": "2026-12-09", "score": 8, "status": "ingested", "has_pdf": true, "version": "v1"}
-{"id": "arxiv:2612.14040", "date_seen": "2026-12-10", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.12986", "date_seen": "2026-12-10", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
-{"id": "arxiv:2612.12493", "date_seen": "2026-12-10", "score": null, "status": "digested", "has_pdf": false, "version": "v1"}
+{"id": "arxiv:2610.38294", "date_seen": "2026-10-30", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2305.03111", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2408.14717", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2410.20424", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2409.02038", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2511.22884", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2308.15363", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v4", "origin": "seed"}
+{"id": "arxiv:2401.05507", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2407.01725", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2411.07763", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2505.14738", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2410.06011", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2403.05307", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2608.26157", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2408.07702", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2411.00073", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2312.11242", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v6", "origin": "seed"}
+{"id": "arxiv:2506.23719", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2605.15865", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2302.05965", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2405.07467", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2512.14277", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2304.11015", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2405.16755", "date_seen": "2026-11-01", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2611.03551", "date_seen": "2026-11-04", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.03298", "date_seen": "2026-11-04", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.02484", "date_seen": "2026-11-04", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.02314", "date_seen": "2026-11-04", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.05709", "date_seen": "2026-11-05", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2611.04318", "date_seen": "2026-11-05", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.12114", "date_seen": "2026-11-11", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.14477", "date_seen": "2026-11-12", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2410.07331", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "version": "v2", "origin": "seed"}
+{"id": "arxiv:2407.06423", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "version": "v4", "origin": "seed"}
+{"id": "arxiv:2603.20576", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2607.01647", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "version": "v1", "origin": "seed"}
+{"id": "arxiv:2601.13591", "date_seen": "2026-11-12", "score": 9, "status": "ingested", "version": "v3", "origin": "seed"}
+{"id": "arxiv:2611.17093", "date_seen": "2026-11-14", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.20979", "date_seen": "2026-11-18", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.20976", "date_seen": "2026-11-18", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2611.22333", "date_seen": "2026-11-19", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.22310", "date_seen": "2026-11-19", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.26525", "date_seen": "2026-11-21", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.31190", "date_seen": "2026-11-25", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2611.30873", "date_seen": "2026-11-25", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.30766", "date_seen": "2026-11-25", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.29930", "date_seen": "2026-11-25", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2611.32772", "date_seen": "2026-11-26", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.32646", "date_seen": "2026-11-26", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.32006", "date_seen": "2026-11-26", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.34550", "date_seen": "2026-11-27", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.34363", "date_seen": "2026-11-27", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2611.33763", "date_seen": "2026-11-27", "score": 5, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.01077", "date_seen": "2026-12-03", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2612.00963", "date_seen": "2026-12-03", "score": 5, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.00941", "date_seen": "2026-12-03", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.04866", "date_seen": "2026-12-04", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.05176", "date_seen": "2026-12-05", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.05041", "date_seen": "2026-12-05", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.11688", "date_seen": "2026-12-09", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.10226", "date_seen": "2026-12-09", "score": 7, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.10222", "date_seen": "2026-12-09", "score": 8, "status": "ingested", "version": "v1"}
+{"id": "arxiv:2612.14040", "date_seen": "2026-12-10", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.12986", "date_seen": "2026-12-10", "score": null, "status": "digested", "version": "v1"}
+{"id": "arxiv:2612.12493", "date_seen": "2026-12-10", "score": null, "status": "digested", "version": "v1"}

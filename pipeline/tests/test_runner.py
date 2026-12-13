@@ -1,4 +1,5 @@
-import json
+import pytest
+from pipeline.sources.arxiv import ArxivFetchError
 from datetime import date
 
 import pipeline.runner as runner
@@ -34,14 +35,8 @@ def _patch(monkeypatch, scores=SCORES, dive_ok=True):
         calls["deep"] += 1
         return DeepDive(problem_definition="pd", fulltext=text is not None)
 
-    def fake_pdf(http, aid, dest):
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(b"%PDF")
-        return True
-
     monkeypatch.setattr(runner, "stage1", fake_stage1)
     monkeypatch.setattr(runner, "deep_dive", fake_deep)
-    monkeypatch.setattr(runner, "download_pdf", fake_pdf)
     monkeypatch.setattr(runner, "fetch_html", lambda http, aid: "<p>full</p>")
     if not dive_ok:
         monkeypatch.setattr(runner, "deep_dive",
@@ -61,9 +56,9 @@ def test_run_day_end_to_end(tmp_repo, monkeypatch):
     assert len(ledger) == 3
     assert ledger["arxiv:2610.00001"] == {
         "id": "arxiv:2610.00001", "date_seen": "2026-10-31", "score": 9,
-        "status": "digested", "has_pdf": True, "version": "v1"}
-    assert ledger["arxiv:2610.00002"]["has_pdf"] is False
-    assert (tmp_repo / "raw/arxiv/pdf/2026-10/2610.00001.pdf").exists()
+        "status": "digested", "version": "v1"}
+    assert all("has_pdf" not in r for r in ledger.values())
+    assert not (tmp_repo / "raw/arxiv/pdf").exists()
     assert calls["deep"] == 1  # 只有高分进第二段
 
 
@@ -75,27 +70,17 @@ def test_run_day_idempotent_rerun(tmp_repo, monkeypatch):
     assert len(load_ledger(tmp_repo / "raw/arxiv/index.jsonl")) == 3
 
 
-def test_run_day_arxiv_failure_still_writes_digest(tmp_repo, monkeypatch):
-    def boom(*a, **k):
-        raise runner.ArxivFetchError("down")
-    monkeypatch.setattr(runner, "fetch_window", boom)
-    out = runner.run_day(tmp_repo, TOPICS, as_of=date(2026, 10, 31))
-    md = out.read_text(encoding="utf-8")
-    assert "arXiv 源不可用" in md
+@pytest.mark.parametrize("failure", ["fetch", "scores"])
+def test_failure_allows_retry(tmp_repo, monkeypatch, failure):
+    _patch(monkeypatch, scores={})
+    if failure == "fetch":
+        def fail(*args):
+            raise ArxivFetchError("down")
+        monkeypatch.setattr(runner, "fetch_window", fail)
+    with pytest.raises((ArxivFetchError, RuntimeError)):
+        runner.run_day(tmp_repo, TOPICS)
     assert not (tmp_repo / "raw/arxiv/index.jsonl").exists()
-
-
-def test_run_day_stage1_failure_degrades(tmp_repo, monkeypatch):
-    monkeypatch.setattr(runner, "fetch_window", lambda *a, **k: ITEMS)
-
-    def fail(llm, fresh, chunk=20):
-        raise RuntimeError("llm down")
-    monkeypatch.setattr(runner, "stage1", fail)
-    out = runner.run_day(tmp_repo, TOPICS, as_of=date(2026, 10, 31))
-    md = out.read_text(encoding="utf-8")
-    assert "未增强" in md and "[未增强] high" in md
-    ledger = load_ledger(tmp_repo / "raw/arxiv/index.jsonl")
-    assert ledger["arxiv:2610.00001"]["score"] is None
+    assert not list((tmp_repo / "raw/daily").glob("*.md"))
 
 
 def test_run_day_deep_dive_failure_keeps_tldr(tmp_repo, monkeypatch):
@@ -105,7 +90,7 @@ def test_run_day_deep_dive_failure_keeps_tldr(tmp_repo, monkeypatch):
     assert "（深挖降级：仅速览）" in md
     ledger = load_ledger(tmp_repo / "raw/arxiv/index.jsonl")
     assert ledger["arxiv:2610.00001"]["score"] == 9
-    assert ledger["arxiv:2610.00001"]["has_pdf"] is True
+
 
 
 def test_run_day_does_not_clobber_existing_digest(tmp_repo, monkeypatch):
@@ -115,3 +100,14 @@ def test_run_day_does_not_clobber_existing_digest(tmp_repo, monkeypatch):
     runner.run_day(tmp_repo, TOPICS, as_of=date(2026, 10, 31))
     assert "既有 digest 不得被覆盖" in sentinel.read_text(encoding="utf-8")
     assert len(load_ledger(tmp_repo / "raw/arxiv/index.jsonl")) == 3
+    assert "追加批次" in sentinel.read_text() and "### [9] high" in sentinel.read_text()
+
+
+def test_partial_scoring_retry(tmp_repo, monkeypatch):
+    _patch(monkeypatch, scores={ITEMS[0].id: 9})
+    out = runner.run_day(tmp_repo, TOPICS)
+    assert "high" in out.read_text() and "mid" not in out.read_text()
+    _patch(monkeypatch)
+    runner.run_day(tmp_repo, TOPICS)
+    assert out.read_text().count("### [9] high") == 1
+    assert "追加批次" in out.read_text() and "[mid]" in out.read_text()

@@ -29,6 +29,6 @@ SOURCES_YAML = "sources:\n  arxiv: {enabled: true}\n"
 
 @pytest.fixture
 def tmp_repo(tmp_path):
-    for sub in ("config", "raw/daily", "raw/arxiv/pdf"):
+    for sub in ("config", "raw/daily", "raw/arxiv"):
         (tmp_path / sub).mkdir(parents=True)
     return tmp_path

@@ -226,13 +226,3 @@ def fetch_html(client: httpx.Client, arxiv_id: str) -> str | None:
         return None
     resp.raise_for_status()
     return resp.text
-
-
-def download_pdf(client: httpx.Client, arxiv_id: str, dest) -> bool:
-    resp = client.get(f"https://arxiv.org/pdf/{arxiv_id}")
-    if resp.status_code != 200:
-        log.warning("PDF 下载失败 %s：HTTP %s", arxiv_id, resp.status_code)
-        return False
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(resp.content)
-    return True
