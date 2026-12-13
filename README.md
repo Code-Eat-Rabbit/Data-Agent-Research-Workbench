@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-13**　新增 0 篇
+**最近记录 · 2026-12-13**　新增 1 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 65 | 6 | 34 | 34 |
+| 66 | 7 | 34 | 34 |
 
 ## 研究知识库
 
@@ -29,6 +29,14 @@
 - [Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning](wiki/papers/2611.20976.md)
 
 ## 每日论文更新
+
+### 2026-12-13 · 新增 1 篇 · 精选 0 篇
+
+[日报](raw/daily/2026-12-13.md) · [人工推荐](raw/seeds/2026-12-13.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | 人工推荐 · From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents · [arXiv](https://arxiv.org/abs/2612.16865) · [Wiki 速览](wiki/papers/digests/2612.16865.md) | 提出FDABench2基准，用于评估数据代理在数据空间中的学习能力。 |
 
 ### 2026-12-10 · 新增 3 篇 · 精选 0 篇
 
@@ -104,16 +112,6 @@
 - 5/10 · Data Agents Need a Map: Evolving, Demand-Driven Knowledge of Large Collections · [arXiv](https://arxiv.org/abs/2611.33763) · [Wiki 速览](wiki/papers/digests/2611.33763.md) — 提出构建持续演化的语义地图（atlas）来持久化数据代理工作流所需知识。
 
 </details>
-
-### 2026-11-26 · 新增 3 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-11-26.md)
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | RubikSQL-HB: Agentic Text-to-SQL with Knowledge in the Loop · [arXiv](https://arxiv.org/abs/2611.32772) · [Wiki 速览](wiki/papers/digests/2611.32772.md) | 在BIRD Mini-Dev上达到75.2%执行准确率，超过选择基线和投票，证明知识接口和裁决有效。 |
-| 7 | A Text-to-SQL Benchmark for Official Statistics · [arXiv](https://arxiv.org/abs/2611.32646) · [Wiki 速览](wiki/papers/digests/2611.32646.md) | 评估多种最先进LLM发现它们难以正确回答，表明该基准具有挑战性，需要外部知识。 |
-| 7 | TableRouter: Query-Aware Evidence Construction for Long-Table Question Answering · [arXiv](https://arxiv.org/abs/2611.32006) · [Wiki 速览](wiki/papers/digests/2611.32006.md) | 在多个LLM和基准上优于基线，准确率提升1.2-18.3点，FLOPs减少77-95%，证明信息表示重要性。 |
 
 ## 历史归档
 
