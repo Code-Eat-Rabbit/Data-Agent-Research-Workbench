@@ -1,13 +1,41 @@
 name: Daily papers
 on:
   schedule:
-    - cron: '23 2 * * *'
+    - cron: '23 2-15 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  daily:
+  check:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - if: github.event_name == 'schedule'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: raw/daily
+      - id: check
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          if [[ "${{ github.event_name }}" != "schedule" ]]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(date +%F)
+          if [[ -f "raw/daily/${today}.md" ]]; then
+            echo "Already ran for ${today}; skipping."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No digest for ${today} yet; proceeding."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+  daily:
+    needs: check
+    if: needs.check.outputs.should_run == 'true'
     uses: ./.github/workflows/maintain.yml
     with:
       daily: true
