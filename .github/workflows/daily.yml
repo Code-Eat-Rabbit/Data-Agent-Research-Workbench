@@ -1,7 +1,7 @@
 name: Daily papers
 on:
   schedule:
-    - cron: '48 13 * * *'
+    - cron: '23 2 * * *'
   workflow_dispatch:
 permissions:
   contents: write

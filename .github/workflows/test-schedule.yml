@@ -1,0 +1,12 @@
+name: Test schedule
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Schedule triggered at $(date -u) (event=${{ github.event_name }})"
