@@ -1,6 +1,6 @@
 # Data Agent Research Workbench
 
-追踪数据分析智能体、Text-to-SQL、数据发现与清洗、语义层和数据库系统中的大模型研究。每天北京时间 10:30 计划抓取 arXiv，按首次收录日期整理中文速览和深度分析。
+追踪数据分析智能体、Text-to-SQL、数据发现与清洗、语义层和数据库系统中的大模型研究。每天北京时间 10:23 计划抓取 arXiv，按首次收录日期整理中文速览和深度分析。
 
 [研究知识库](wiki/index.md) · [全部日报](raw/daily/) · [人工推荐](raw/seeds/) · [订阅配置](config/topics.yaml) · [贡献指南](CONTRIBUTING.md) · [采集状态](https://github.com/Code-Eat-Rabbit/Data-Agent-Research-Workbench/actions/workflows/daily.yml)
 
