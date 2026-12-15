@@ -39,6 +39,7 @@
 | [2612.01077](https://arxiv.org/abs/2612.01077) | [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](papers/2612.01077.md) | 8 | 2026-12-13 | [concept-bottleneck-model](concepts/concept-bottleneck-model.md) |
 | [2612.10222](https://arxiv.org/abs/2612.10222) | [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](papers/2612.10222.md) | 8 | 2026-12-13 | [text-to-sql](concepts/text-to-sql.md), [semantic-layer](concepts/semantic-layer.md), [ai-db-integration](concepts/ai-db-integration.md) |
 | [2612.16865](https://arxiv.org/abs/2612.16865) | [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](papers/2612.16865.md) | 7 | 2026-12-13 | [agent-benchmark](concepts/agent-benchmark.md), [data-science-agent](concepts/data-science-agent.md) |
+| [2612.21642](https://arxiv.org/abs/2612.21642) | [SpecDB: Assessing the Faithfulness of Database Writes](papers/2612.21642.md) | 8 | 2026-12-15 | [text-to-sql](concepts/text-to-sql.md), [sql-write-faithfulness](concepts/sql-write-faithfulness.md) |
 
 ## Concepts
 
@@ -53,6 +54,7 @@
 | [rl-reward-design](concepts/rl-reward-design.md) | 2026-12-13 | 1 |
 | [schema-linking](concepts/schema-linking.md) | 2026-11-01 | 5 |
 | [semantic-layer](concepts/semantic-layer.md) | 2026-11-01 | 3 |
+| [SQL 写入忠实性验证](concepts/sql-write-faithfulness.md) | 2026-12-15 | 1 |
 | [text-to-dsl](concepts/text-to-dsl.md) | 2026-11-01 | 1 |
 | [text-to-sparql](concepts/text-to-sparql.md) | 2026-11-01 | 1 |
-| [text-to-SQL](concepts/text-to-sql.md) | 2026-11-01 | 18 |
+| [text-to-SQL](concepts/text-to-sql.md) | 2026-11-01 | 19 |

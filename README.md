@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-13**　新增 1 篇
+**最近记录 · 2026-12-15**　新增 4 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 66 | 7 | 34 | 35 |
+| 70 | 11 | 35 | 36 |
 
 ## 研究知识库
 
@@ -18,17 +18,31 @@
 
 **研究主题**
 
-[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
+[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
 
 **最近整理的论文**
 
+- [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 - [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](wiki/papers/2612.16865.md)
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
 - [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
 - [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](wiki/papers/2611.31190.md)
-- [Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL](wiki/papers/2611.29930.md)
 
 ## 每日论文更新
+
+### 2026-12-15 · 新增 4 篇 · 精选 1 篇
+
+[日报](raw/daily/2026-12-15.md)
+
+**★ 8/10** · SpecDB: Assessing the Faithfulness of Database Writes · [arXiv](https://arxiv.org/abs/2612.21642) · [Wiki 分析](wiki/papers/2612.21642.md)
+
+提出 SpecDB 检查器，通过符号比较数据库写入请求与生成 SQL 的契约来保证写入忠实性。
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | StructReveal-Bench: Evaluating Evidence-Aware Claim Adjudication with Selective Visualization in Data Agents · [arXiv](https://arxiv.org/abs/2612.22335) · [Wiki 速览](wiki/papers/digests/2612.22335.md) | 在 StructReveal-Bench 上，PlotPilot 在三个骨干模型上相对最佳外部基线分别提升 6.67、2.00、19.44 个百分点，表明可视化应作为声明条件下的证据获取动作。 |
+| 7 | CliGen: Layer-Contrastive Intervention for Grammar-Constrained Generation of Large Language Models · [arXiv](https://arxiv.org/abs/2612.20920) · [Wiki 速览](wiki/papers/digests/2612.20920.md) | 在 Text-to-SQL、隐私保护生成和自然语言到可视化等任务上，CliGen 在不增加参数更新、额外前向传播或回溯的情况下改善了分支选择。 |
+| 6 | Subtext: Condensing and Serving Knowledge for Data Agents at Tencent WeData · [arXiv](https://arxiv.org/abs/2612.21432) · [Wiki 速览](wiki/papers/digests/2612.21432.md) | 工业实践表明知识应对齐工作流各阶段、仅保留决策相关内容并以简洁语义文本表示，Subtext 采用选择性重计算实现仓库规模的高效更新。 |
 
 ### 2026-12-13 · 新增 1 篇 · 精选 0 篇
 
@@ -95,21 +109,6 @@
 <details><summary>其他论文与未评分条目（1 篇）</summary>
 
 - 5/10 · SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations · [arXiv](https://arxiv.org/abs/2612.00963) · [Wiki 速览](wiki/papers/digests/2612.00963.md) — 提出 SmartGridBench，用于评估智能电网变压器运维中基于 MCP 的工业智能体。
-
-</details>
-
-### 2026-11-27 · 新增 3 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-11-27.md)
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | An Information-Theoretic Analysis of Information Hiding in Semantic Communication · [arXiv](https://arxiv.org/abs/2611.34550) · [Wiki 速览](wiki/papers/digests/2611.34550.md) | 给出单字母容量公式，证明可达性与逆定理，并表明语义隐藏容量与经典容量存在端点夹逼关系。 |
-| 7 | Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL · [arXiv](https://arxiv.org/abs/2611.34363) · [Wiki 速览](wiki/papers/digests/2611.34363.md) | 严格形式显著降低错误奖励和奖励黑客比例且不误拒正确查询，但均值形式在训练中未提升域内准确率，Spider上提升1.6分。 |
-
-<details><summary>其他论文与未评分条目（1 篇）</summary>
-
-- 5/10 · Data Agents Need a Map: Evolving, Demand-Driven Knowledge of Large Collections · [arXiv](https://arxiv.org/abs/2611.33763) · [Wiki 速览](wiki/papers/digests/2611.33763.md) — 提出构建持续演化的语义地图（atlas）来持久化数据代理工作流所需知识。
 
 </details>
 
