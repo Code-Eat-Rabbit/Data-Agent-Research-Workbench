@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-15**　新增 4 篇
+**最近记录 · 2026-12-16**　新增 3 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 70 | 11 | 35 | 36 |
+| 73 | 11 | 36 | 37 |
 
 ## 研究知识库
 
@@ -18,17 +18,30 @@
 
 **研究主题**
 
-[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
+[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [Knowledge Representation Drift](wiki/concepts/knowledge-representation-drift.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
 
 **最近整理的论文**
 
+- [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](wiki/papers/2612.23811.md)
 - [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 - [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](wiki/papers/2612.16865.md)
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
 - [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
-- [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](wiki/papers/2611.31190.md)
 
 ## 每日论文更新
+
+### 2026-12-16 · 新增 3 篇 · 精选 1 篇
+
+[日报](raw/daily/2026-12-16.md)
+
+**★ 8/10** · Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift · [arXiv](https://arxiv.org/abs/2612.23811) · [Wiki 分析](wiki/papers/2612.23811.md)
+
+研究发现不同知识表示形式在规则漂移下影响成本与静默失败模式，形式化验证器若不搭配实时检查会引入新的行为失效面。
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | SEA: Stateful Execution Environment for Conversational Big Data Analytics · [arXiv](https://arxiv.org/abs/2612.24641) · [Wiki 速览](wiki/papers/digests/2612.24641.md) | 在GloboMart基准上，SEA实现超95%规划准确率、84%端到端正确率，并将后续查询延迟降低36%。 |
+| 7 | An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining · [arXiv](https://arxiv.org/abs/2612.24264) · [Wiki 速览](wiki/papers/digests/2612.24264.md) | 在1245个自动评分问题上，外壳回答正确率达97.5%，远超重实现的CNC-Talks基线27.1%；与计划相关工作步骤等问题准确率从基线至多13%提升到95%以上。 |
 
 ### 2026-12-15 · 新增 4 篇 · 精选 1 篇
 
@@ -93,24 +106,6 @@
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
 | 7 | When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools · [arXiv](https://arxiv.org/abs/2612.04866) · [Wiki 速览](wiki/papers/digests/2612.04866.md) | 几乎全部模型和任务组合均出现知识-行动差距，表格问答最严重，算术任务不存在；差距随模型规模缩小但未消失，且被忽略的损坏信号仍可从模型残差流中线性解码。 |
-
-### 2026-12-03 · 新增 3 篇 · 精选 1 篇
-
-[日报](raw/daily/2026-12-03.md)
-
-**★ 8/10** · What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models · [arXiv](https://arxiv.org/abs/2612.01077) · [Wiki 分析](wiki/papers/2612.01077.md)
-
-系统综述了概念瓶颈模型的研究现状、挑战与未来方向，并提出统一分类法。
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | From Enterprise Pipelines to Agent Context: Distilling Compact Models for Schema Lineage · [arXiv](https://arxiv.org/abs/2612.00941) · [Wiki 速览](wiki/papers/digests/2612.00941.md) | 7B 模型达到 GPT-4o 级别的 pipeline-macro SLiCE，且提供 lineage 给 text-to-SQL 智能体后执行准确率从 27.4% 提升至 75.0%。 |
-
-<details><summary>其他论文与未评分条目（1 篇）</summary>
-
-- 5/10 · SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations · [arXiv](https://arxiv.org/abs/2612.00963) · [Wiki 速览](wiki/papers/digests/2612.00963.md) — 提出 SmartGridBench，用于评估智能电网变压器运维中基于 MCP 的工业智能体。
-
-</details>
 
 ## 历史归档
 
