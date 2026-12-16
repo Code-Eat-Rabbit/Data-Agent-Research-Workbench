@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-16**　新增 3 篇
+**最近记录 · 2026-12-17**　新增 1 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 73 | 11 | 36 | 37 |
+| 74 | 9 | 36 | 37 |
 
 ## 研究知识库
 
@@ -29,6 +29,14 @@
 - [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
 
 ## 每日论文更新
+
+### 2026-12-17 · 新增 1 篇 · 精选 0 篇
+
+[日报](raw/daily/2026-12-17.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | Quantum Range Query for Spatial--Temporal--Semantic Trajectory Data with LLM-Enriched Place Summaries · [arXiv](https://arxiv.org/abs/2612.23792) · [Wiki 速览](wiki/papers/digests/2612.23792.md) | 在四个城市轨迹数据集上，时空查询中位加速31.2倍，108个配置中105个优于经典基线；语义QRQ在83.4%配置中加速，量子优势依赖几何剪枝、查询选择性和索引结构。 |
 
 ### 2026-12-16 · 新增 3 篇 · 精选 1 篇
 
@@ -98,14 +106,6 @@
 |---|---|---|
 | 7 | SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement · [arXiv](https://arxiv.org/abs/2612.05176) · [Wiki 速览](wiki/papers/digests/2612.05176.md) | 在四个 LLM、两个通用和一个临床基准上，SQLConsensus 平均将 AUROC 比最强基线提高 7.0 个点，在 16 个设置中 14 个高置信度查询中错误最少。 |
 | 7 | MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness · [arXiv](https://arxiv.org/abs/2612.05041) · [Wiki 速览](wiki/papers/digests/2612.05041.md) | 14 个开源模型的决策对表面歧义不敏感，但在信息缺失时往往不提问就行动；在四种匹配版本上微调可大幅消除该失败。 |
-
-### 2026-12-04 · 新增 1 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-12-04.md)
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools · [arXiv](https://arxiv.org/abs/2612.04866) · [Wiki 速览](wiki/papers/digests/2612.04866.md) | 几乎全部模型和任务组合均出现知识-行动差距，表格问答最严重，算术任务不存在；差距随模型规模缩小但未消失，且被忽略的损坏信号仍可从模型残差流中线性解码。 |
 
 ## 历史归档
 
