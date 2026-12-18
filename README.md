@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-17**　新增 1 篇
+**最近记录 · 2026-12-18**　新增 4 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 74 | 9 | 36 | 37 |
+| 78 | 13 | 37 | 38 |
 
 ## 研究知识库
 
@@ -22,13 +22,32 @@
 
 **最近整理的论文**
 
+- [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](wiki/papers/2612.27692.md)
 - [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](wiki/papers/2612.23811.md)
 - [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 - [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](wiki/papers/2612.16865.md)
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
-- [What's in the Bottle? A Survey and Roadmap of Concept Bottleneck Models](wiki/papers/2612.01077.md)
 
 ## 每日论文更新
+
+### 2026-12-18 · 新增 4 篇 · 精选 1 篇
+
+[日报](raw/daily/2026-12-18.md)
+
+**★ 8/10** · PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents · [arXiv](https://arxiv.org/abs/2612.27692) · [Wiki 分析](wiki/papers/2612.27692.md)
+
+PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智能体在 DSBench 等基准上的性能。
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | AI-Powered Text-to-SQL System for Large Databases · [arXiv](https://arxiv.org/abs/2612.28376) · [Wiki 速览](wiki/papers/digests/2612.28376.md) | 在 50 题评测集上，训练后的 SLM 达到 92% 表选择准确率和 98% 规则合规率，与托管前沿 LLM 基线关键指标持平，训练成本仅约 1-2 美元。 |
+| 6 | Semantics over structure - on the importance of Grounding Concept Embeddings · [arXiv](https://arxiv.org/abs/2612.26993) · [Wiki 速览](wiki/papers/digests/2612.26993.md) | KGE 可重造真实与 scrambled 世界的几何属性，但 KGE 与 LLM 嵌入的对齐依赖于底层图的语义完整性，表明 curated KG 可作为可检查、可编辑的语义层，用于修正 LLM 表征。 |
+
+<details><summary>其他论文与未评分条目（1 篇）</summary>
+
+- 5/10 · An Email-Based Marine Data-Science Agent · [arXiv](https://arxiv.org/abs/2612.26727) · [Wiki 速览](wiki/papers/digests/2612.26727.md) — 通过邮件接口的海洋数据科学智能体在七周试点中处理 143/144 个请求，证明开放数据低风险测试的可行性。
+
+</details>
 
 ### 2026-12-17 · 新增 1 篇 · 精选 0 篇
 
@@ -97,15 +116,6 @@
 |---|---|---|
 | 7 | Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL · [arXiv](https://arxiv.org/abs/2612.11688) · [Wiki 速览](wiki/papers/digests/2612.11688.md) | GEX 与复现基准的误差约 1 点，对检索策略效应估计的平均绝对误差仅 1.2 点，优于 EX 的 4.9 点。 |
 | 7 | OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data · [arXiv](https://arxiv.org/abs/2612.10226) · [Wiki 速览](wiki/papers/digests/2612.10226.md) | 黄金本体使每个求解器提升 8.2-13.2 点，但自动构建本体最高客观分 0.59 且下游无显著收益，物理质量和连接精度低时产生负迁移。 |
-
-### 2026-12-05 · 新增 2 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-12-05.md)
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement · [arXiv](https://arxiv.org/abs/2612.05176) · [Wiki 速览](wiki/papers/digests/2612.05176.md) | 在四个 LLM、两个通用和一个临床基准上，SQLConsensus 平均将 AUROC 比最强基线提高 7.0 个点，在 16 个设置中 14 个高置信度查询中错误最少。 |
-| 7 | MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness · [arXiv](https://arxiv.org/abs/2612.05041) · [Wiki 速览](wiki/papers/digests/2612.05041.md) | 14 个开源模型的决策对表面歧义不敏感，但在信息缺失时往往不提问就行动；在四种匹配版本上微调可大幅消除该失败。 |
 
 ## 历史归档
 
