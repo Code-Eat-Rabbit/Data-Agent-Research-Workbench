@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-22**　新增 0 篇
+**最近记录 · 2026-12-23**　新增 5 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 78 | 8 | 37 | 38 |
+| 83 | 10 | 37 | 38 |
 
 ## 研究知识库
 
@@ -29,6 +29,23 @@
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
 
 ## 每日论文更新
+
+### 2026-12-23 · 新增 5 篇 · 精选 0 篇
+
+[日报](raw/daily/2026-12-23.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | Provenance-Verified Training Signals for Executable Table Reasoning · [arXiv](https://arxiv.org/abs/2612.37298) · [Wiki 速览](wiki/papers/digests/2612.37298.md) | 在多个可执行表格推理数据集上一致提升答案准确率，证明执行溯源作为监督信号有效。 |
+| 7 | BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation · [arXiv](https://arxiv.org/abs/2612.36467) · [Wiki 速览](wiki/papers/digests/2612.36467.md) | 仅用48k数据在7B模型上跨七个基准平均执行准确率达60.1%，超过2.5M数据基线，RLVR进一步提升至61.7%。 |
+| 7 | LEAH: Jointly Training LLM Agents to Act and Revise Their Harness · [arXiv](https://arxiv.org/abs/2612.36154) · [Wiki 速览](wiki/papers/digests/2612.36154.md) | 在ALFWorld、AppWorld、MedAgentGym上均超过固定harness和联合训练基线，模型与harness协同适应。 |
+| 7 | Formalizing the Babylonian Talmud: Two-Layer Kernel Verification and Multi-Pass Consensus Across an Entire Legal Corpus · [arXiv](https://arxiv.org/abs/2612.35870) · [Wiki 速览](wiki/papers/digests/2612.35870.md) | 完成全部37篇塔木德的形式化，发现开放链接图结构异常，编译3000多条共识定理。 |
+
+<details><summary>其他论文与未评分条目（1 篇）</summary>
+
+- 4/10 · Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI for Korean Enterprises · [arXiv](https://arxiv.org/abs/2612.37199) · [Wiki 速览](wiki/papers/digests/2612.37199.md) — 韩国KT发布企业级基础模型Mi:dm K 3.0 Pro，支持256K上下文与工具调用，专注韩语复杂任务和智能体能力。
+
+</details>
 
 ### 2026-12-18 · 新增 4 篇 · 精选 1 篇
 
@@ -103,19 +120,6 @@ PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智�
 - 未评分 · Recoverable Context Compression for Long-Horizon LLM Agents · [arXiv](https://arxiv.org/abs/2612.12493) · [Wiki 摘要](wiki/papers/digests/2612.12493.md)
 
 </details>
-
-### 2026-12-09 · 新增 3 篇 · 精选 1 篇
-
-[日报](raw/daily/2026-12-09.md)
-
-**★ 8/10** · Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · [arXiv](https://arxiv.org/abs/2612.10222) · [Wiki 分析](wiki/papers/2612.10222.md)
-
-介绍字节跳动部署的合同引导大数据智能体，通过证据、计划和结果合同及 Pacta DSL 提升诊断准确性和任务闭环验证。
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL · [arXiv](https://arxiv.org/abs/2612.11688) · [Wiki 速览](wiki/papers/digests/2612.11688.md) | GEX 与复现基准的误差约 1 点，对检索策略效应估计的平均绝对误差仅 1.2 点，优于 EX 的 4.9 点。 |
-| 7 | OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data · [arXiv](https://arxiv.org/abs/2612.10226) · [Wiki 速览](wiki/papers/digests/2612.10226.md) | 黄金本体使每个求解器提升 8.2-13.2 点，但自动构建本体最高客观分 0.59 且下游无显著收益，物理质量和连接精度低时产生负迁移。 |
 
 ## 历史归档
 
