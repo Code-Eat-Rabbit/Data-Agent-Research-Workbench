@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-24**　新增 0 篇
+**最近记录 · 2026-12-25**　新增 4 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 83 | 9 | 37 | 38 |
+| 87 | 9 | 38 | 39 |
 
 ## 研究知识库
 
@@ -18,17 +18,31 @@
 
 **研究主题**
 
-[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [Knowledge Representation Drift](wiki/concepts/knowledge-representation-drift.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
+[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [Bottleneck Certificates](wiki/concepts/bottleneck-certificates.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [Knowledge Representation Drift](wiki/concepts/knowledge-representation-drift.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
 
 **最近整理的论文**
 
+- [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](wiki/papers/2612.38589.md)
 - [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](wiki/papers/2612.27692.md)
 - [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](wiki/papers/2612.23811.md)
 - [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 - [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](wiki/papers/2612.16865.md)
-- [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](wiki/papers/2612.10222.md)
 
 ## 每日论文更新
+
+### 2026-12-25 · 新增 4 篇 · 精选 1 篇
+
+[日报](raw/daily/2026-12-25.md)
+
+**★ 8/10** · Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents · [arXiv](https://arxiv.org/abs/2612.38589) · [Wiki 分析](wiki/papers/2612.38589.md)
+
+提出瓶颈证书与反事实蒸馏方法，通过教导语言智能体在前提条件满足后再行动来提高长时程任务成功率并减少过早承诺。
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | FRED-SemBench: Evaluating Semantic Reliability in LLM Access to Macroeconomic Data · [arXiv](https://arxiv.org/abs/2612.38919) · [Wiki 速览](wiki/papers/digests/2612.38919.md) | Iris在其声明支持集内保留数值收益、恢复澄清行为并达到最强严格准确率，表明检索与澄清的权衡并非数据访问固有。 |
+| 7 | Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents · [arXiv](https://arxiv.org/abs/2612.38804) · [Wiki 速览](wiki/papers/digests/2612.38804.md) | 在专有企业代理、研究代理和标准基准上的评估表明，该框架能在偏离目标动作进入交付物之前实现恢复。 |
+| 7 | Is the Model to Blame? Auditing Column Errors in Text-to-SQL · [arXiv](https://arxiv.org/abs/2612.38201) · [Wiki 速览](wiki/papers/digests/2612.38201.md) | 61.2%的列替换源于歧义，且在植入歧义的基准上审计很少归咎模型，说明传统错误分析高估了模型错误。 |
 
 ### 2026-12-23 · 新增 5 篇 · 精选 0 篇
 
@@ -108,18 +122,6 @@ PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智�
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
 | 7 | 人工推荐 · From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents · [arXiv](https://arxiv.org/abs/2612.16865) · [Wiki 分析](wiki/papers/2612.16865.md) | 提出FDABench2基准，用于评估数据代理在数据空间中的学习能力。 |
-
-### 2026-12-10 · 新增 3 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-12-10.md)
-
-<details><summary>其他论文与未评分条目（3 篇）</summary>
-
-- 未评分 · Verified Automation of Input/Output Logics with Constraints and Norm Preferences · [arXiv](https://arxiv.org/abs/2612.14040) · [Wiki 摘要](wiki/papers/digests/2612.14040.md)
-- 未评分 · MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data · [arXiv](https://arxiv.org/abs/2612.12986) · [Wiki 摘要](wiki/papers/digests/2612.12986.md)
-- 未评分 · Recoverable Context Compression for Long-Horizon LLM Agents · [arXiv](https://arxiv.org/abs/2612.12493) · [Wiki 摘要](wiki/papers/digests/2612.12493.md)
-
-</details>
 
 ## 历史归档
 

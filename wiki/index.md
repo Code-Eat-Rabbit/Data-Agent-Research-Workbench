@@ -42,6 +42,7 @@
 | [2612.21642](https://arxiv.org/abs/2612.21642) | [SpecDB: Assessing the Faithfulness of Database Writes](papers/2612.21642.md) | 8 | 2026-12-15 | [text-to-sql](concepts/text-to-sql.md), [sql-write-faithfulness](concepts/sql-write-faithfulness.md) |
 | [2612.23811](https://arxiv.org/abs/2612.23811) | [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](papers/2612.23811.md) | 8 | 2026-12-16 | [knowledge-representation-drift](concepts/knowledge-representation-drift.md) |
 | [2612.27692](https://arxiv.org/abs/2612.27692) | [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](papers/2612.27692.md) | 8 | 2026-12-18 | [data-science-agent](concepts/data-science-agent.md) |
+| [2612.38589](https://arxiv.org/abs/2612.38589) | [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](papers/2612.38589.md) | 8 | 2026-12-25 | [bottleneck-certificates](concepts/bottleneck-certificates.md) |
 
 ## Concepts
 
@@ -50,6 +51,7 @@
 | [agent-benchmark](concepts/agent-benchmark.md) | 2026-11-01 | 14 |
 | [agent-distillation](concepts/agent-distillation.md) | 2026-11-12 | 1 |
 | [ai-db-integration](concepts/ai-db-integration.md) | 2026-11-01 | 3 |
+| [Bottleneck Certificates](concepts/bottleneck-certificates.md) | 2026-12-25 | 1 |
 | [concept-bottleneck-model](concepts/concept-bottleneck-model.md) | 2026-12-13 | 1 |
 | [confidence-estimation](concepts/confidence-estimation.md) | 2026-12-13 | 1 |
 | [data-science-agent](concepts/data-science-agent.md) | 2026-11-01 | 13 |
