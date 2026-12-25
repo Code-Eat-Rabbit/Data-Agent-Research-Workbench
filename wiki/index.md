@@ -43,12 +43,13 @@
 | [2612.23811](https://arxiv.org/abs/2612.23811) | [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](papers/2612.23811.md) | 8 | 2026-12-16 | [knowledge-representation-drift](concepts/knowledge-representation-drift.md) |
 | [2612.27692](https://arxiv.org/abs/2612.27692) | [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](papers/2612.27692.md) | 8 | 2026-12-18 | [data-science-agent](concepts/data-science-agent.md) |
 | [2612.38589](https://arxiv.org/abs/2612.38589) | [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](papers/2612.38589.md) | 8 | 2026-12-25 | [bottleneck-certificates](concepts/bottleneck-certificates.md) |
+| [2612.40707](https://arxiv.org/abs/2612.40707) | [BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests](papers/2612.40707.md) | 8 | 2026-12-26 | [agent-benchmark](concepts/agent-benchmark.md) |
 
 ## Concepts
 
 | 主题 | 创建日期 | 论文数 |
 |---|---|---|
-| [agent-benchmark](concepts/agent-benchmark.md) | 2026-11-01 | 14 |
+| [agent-benchmark](concepts/agent-benchmark.md) | 2026-11-01 | 15 |
 | [agent-distillation](concepts/agent-distillation.md) | 2026-11-12 | 1 |
 | [ai-db-integration](concepts/ai-db-integration.md) | 2026-11-01 | 3 |
 | [Bottleneck Certificates](concepts/bottleneck-certificates.md) | 2026-12-25 | 1 |
