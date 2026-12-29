@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-29**　新增 0 篇
+**最近记录 · 2026-12-30**　新增 2 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 91 | 13 | 39 | 40 |
+| 93 | 10 | 39 | 40 |
 
 ## 研究知识库
 
@@ -29,6 +29,15 @@
 - [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 
 ## 每日论文更新
+
+### 2026-12-30 · 新增 2 篇 · 精选 0 篇
+
+[日报](raw/daily/2026-12-30.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | AHA: Multi-agent Adversarial Hypothesis Audit for AI-Generated Text Detection · [arXiv](https://arxiv.org/abs/2612.44501) · [Wiki 速览](wiki/papers/digests/2612.44501.md) | AHA 在四个基准上平均准确率相对提升 15.77%，修正 46.94% 错误初始判断且保留 94.66% 正确预测。 |
+| 7 | Programmatic Reasoning with Structural Schema: A Unified Framework for Multi-Table Inference · [arXiv](https://arxiv.org/abs/2612.44086) · [Wiki 速览](wiki/papers/digests/2612.44086.md) | 在单表和多表基准上的实验表明 StrucTab-R1 有效（摘要截断，具体指标未给出）。 |
 
 ### 2026-12-26 · 新增 4 篇 · 精选 1 篇
 
@@ -114,20 +123,6 @@ PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智�
 |---|---|---|
 | 7 | SEA: Stateful Execution Environment for Conversational Big Data Analytics · [arXiv](https://arxiv.org/abs/2612.24641) · [Wiki 速览](wiki/papers/digests/2612.24641.md) | 在GloboMart基准上，SEA实现超95%规划准确率、84%端到端正确率，并将后续查询延迟降低36%。 |
 | 7 | An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining · [arXiv](https://arxiv.org/abs/2612.24264) · [Wiki 速览](wiki/papers/digests/2612.24264.md) | 在1245个自动评分问题上，外壳回答正确率达97.5%，远超重实现的CNC-Talks基线27.1%；与计划相关工作步骤等问题准确率从基线至多13%提升到95%以上。 |
-
-### 2026-12-15 · 新增 4 篇 · 精选 1 篇
-
-[日报](raw/daily/2026-12-15.md)
-
-**★ 8/10** · SpecDB: Assessing the Faithfulness of Database Writes · [arXiv](https://arxiv.org/abs/2612.21642) · [Wiki 分析](wiki/papers/2612.21642.md)
-
-提出 SpecDB 检查器，通过符号比较数据库写入请求与生成 SQL 的契约来保证写入忠实性。
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | StructReveal-Bench: Evaluating Evidence-Aware Claim Adjudication with Selective Visualization in Data Agents · [arXiv](https://arxiv.org/abs/2612.22335) · [Wiki 速览](wiki/papers/digests/2612.22335.md) | 在 StructReveal-Bench 上，PlotPilot 在三个骨干模型上相对最佳外部基线分别提升 6.67、2.00、19.44 个百分点，表明可视化应作为声明条件下的证据获取动作。 |
-| 7 | CliGen: Layer-Contrastive Intervention for Grammar-Constrained Generation of Large Language Models · [arXiv](https://arxiv.org/abs/2612.20920) · [Wiki 速览](wiki/papers/digests/2612.20920.md) | 在 Text-to-SQL、隐私保护生成和自然语言到可视化等任务上，CliGen 在不增加参数更新、额外前向传播或回溯的情况下改善了分支选择。 |
-| 6 | Subtext: Condensing and Serving Knowledge for Data Agents at Tencent WeData · [arXiv](https://arxiv.org/abs/2612.21432) · [Wiki 速览](wiki/papers/digests/2612.21432.md) | 工业实践表明知识应对齐工作流各阶段、仅保留决策相关内容并以简洁语义文本表示，Subtext 采用选择性重计算实现仓库规模的高效更新。 |
 
 ## 历史归档
 
