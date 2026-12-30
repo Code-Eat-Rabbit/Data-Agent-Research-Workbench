@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-30**　新增 2 篇
+**最近记录 · 2026-12-31**　新增 2 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 93 | 10 | 39 | 40 |
+| 95 | 12 | 39 | 40 |
 
 ## 研究知识库
 
@@ -29,6 +29,15 @@
 - [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 
 ## 每日论文更新
+
+### 2026-12-31 · 新增 2 篇 · 精选 0 篇
+
+[日报](raw/daily/2026-12-31.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | Derivation-SQL: A Cost-Effective Graph-Based Framework for Text-to-SQL · [arXiv](https://arxiv.org/abs/2612.46600) · [Wiki 速览](wiki/papers/digests/2612.46600.md) | 在BIRD和Spider上以低token消耗取得有竞争力执行准确率，GPT-4o下BIRD-Dev达72.56%，token使用不到其他代表性方法一半。 |
+| 6 | CoEMA: A Self-Evolving Online Data Agent for Continuous Model Adaptation · [arXiv](https://arxiv.org/abs/2612.45872) · [Wiki 速览](wiki/papers/digests/2612.45872.md) | 实验表明CoEMA取得最佳平均准确率，并学到可迁移的适应技能，能泛化到训练未见过的漂移模式。 |
 
 ### 2026-12-30 · 新增 2 篇 · 精选 0 篇
 
@@ -110,19 +119,6 @@ PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智�
 | 评分 | 论文 | 研究结论 |
 |---|---|---|
 | 7 | Quantum Range Query for Spatial--Temporal--Semantic Trajectory Data with LLM-Enriched Place Summaries · [arXiv](https://arxiv.org/abs/2612.23792) · [Wiki 速览](wiki/papers/digests/2612.23792.md) | 在四个城市轨迹数据集上，时空查询中位加速31.2倍，108个配置中105个优于经典基线；语义QRQ在83.4%配置中加速，量子优势依赖几何剪枝、查询选择性和索引结构。 |
-
-### 2026-12-16 · 新增 3 篇 · 精选 1 篇
-
-[日报](raw/daily/2026-12-16.md)
-
-**★ 8/10** · Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift · [arXiv](https://arxiv.org/abs/2612.23811) · [Wiki 分析](wiki/papers/2612.23811.md)
-
-研究发现不同知识表示形式在规则漂移下影响成本与静默失败模式，形式化验证器若不搭配实时检查会引入新的行为失效面。
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | SEA: Stateful Execution Environment for Conversational Big Data Analytics · [arXiv](https://arxiv.org/abs/2612.24641) · [Wiki 速览](wiki/papers/digests/2612.24641.md) | 在GloboMart基准上，SEA实现超95%规划准确率、84%端到端正确率，并将后续查询延迟降低36%。 |
-| 7 | An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining · [arXiv](https://arxiv.org/abs/2612.24264) · [Wiki 速览](wiki/papers/digests/2612.24264.md) | 在1245个自动评分问题上，外壳回答正确率达97.5%，远超重实现的CNC-Talks基线27.1%；与计划相关工作步骤等问题准确率从基线至多13%提升到95%以上。 |
 
 ## 历史归档
 
