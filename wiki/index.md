@@ -44,6 +44,7 @@
 | [2612.27692](https://arxiv.org/abs/2612.27692) | [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](papers/2612.27692.md) | 8 | 2026-12-18 | [data-science-agent](concepts/data-science-agent.md) |
 | [2612.38589](https://arxiv.org/abs/2612.38589) | [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](papers/2612.38589.md) | 8 | 2026-12-25 | [bottleneck-certificates](concepts/bottleneck-certificates.md) |
 | [2612.40707](https://arxiv.org/abs/2612.40707) | [BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests](papers/2612.40707.md) | 8 | 2026-12-26 | [agent-benchmark](concepts/agent-benchmark.md) |
+| [2612.48936](https://arxiv.org/abs/2612.48936) | [ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols](papers/2612.48936.md) | 8 | 2027-01-01 | [formal-protocol-agent-governance](concepts/formal-protocol-agent-governance.md) |
 
 ## Concepts
 
@@ -56,6 +57,7 @@
 | [concept-bottleneck-model](concepts/concept-bottleneck-model.md) | 2026-12-13 | 1 |
 | [confidence-estimation](concepts/confidence-estimation.md) | 2026-12-13 | 1 |
 | [data-science-agent](concepts/data-science-agent.md) | 2026-11-01 | 13 |
+| [Formal Protocol Agent Governance](concepts/formal-protocol-agent-governance.md) | 2027-01-01 | 1 |
 | [Knowledge Representation Drift](concepts/knowledge-representation-drift.md) | 2026-12-16 | 1 |
 | [rl-reward-design](concepts/rl-reward-design.md) | 2026-12-13 | 1 |
 | [schema-linking](concepts/schema-linking.md) | 2026-11-01 | 5 |

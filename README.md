@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2026-12-31**　新增 2 篇
+**最近记录 · 2027-01-01**　新增 2 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 95 | 12 | 39 | 40 |
+| 97 | 10 | 40 | 41 |
 
 ## 研究知识库
 
@@ -18,17 +18,31 @@
 
 **研究主题**
 
-[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [Bottleneck Certificates](wiki/concepts/bottleneck-certificates.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [Knowledge Representation Drift](wiki/concepts/knowledge-representation-drift.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
+[agent-benchmark](wiki/concepts/agent-benchmark.md) · [agent-distillation](wiki/concepts/agent-distillation.md) · [ai-db-integration](wiki/concepts/ai-db-integration.md) · [Bottleneck Certificates](wiki/concepts/bottleneck-certificates.md) · [concept-bottleneck-model](wiki/concepts/concept-bottleneck-model.md) · [confidence-estimation](wiki/concepts/confidence-estimation.md) · [data-science-agent](wiki/concepts/data-science-agent.md) · [Formal Protocol Agent Governance](wiki/concepts/formal-protocol-agent-governance.md) · [Knowledge Representation Drift](wiki/concepts/knowledge-representation-drift.md) · [rl-reward-design](wiki/concepts/rl-reward-design.md) · [schema-linking](wiki/concepts/schema-linking.md) · [semantic-layer](wiki/concepts/semantic-layer.md) · [SQL 写入忠实性验证](wiki/concepts/sql-write-faithfulness.md) · [text-to-dsl](wiki/concepts/text-to-dsl.md) · [text-to-sparql](wiki/concepts/text-to-sparql.md) · [text-to-SQL](wiki/concepts/text-to-sql.md)
 
 **最近整理的论文**
 
+- [ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols](wiki/papers/2612.48936.md)
 - [BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests](wiki/papers/2612.40707.md)
 - [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](wiki/papers/2612.38589.md)
 - [PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents](wiki/papers/2612.27692.md)
 - [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](wiki/papers/2612.23811.md)
-- [SpecDB: Assessing the Faithfulness of Database Writes](wiki/papers/2612.21642.md)
 
 ## 每日论文更新
+
+### 2027-01-01 · 新增 2 篇 · 精选 1 篇
+
+[日报](raw/daily/2027-01-01.md)
+
+**★ 8/10** · ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols · [arXiv](https://arxiv.org/abs/2612.48936) · [Wiki 分析](wiki/papers/2612.48936.md)
+
+提出ProtoGuard框架，用形式化协议和运行时治理保障LLM智能体团队交互安全，大幅提升目标完成率并降低时间和token成本。
+
+<details><summary>其他论文与未评分条目（1 篇）</summary>
+
+- 5/10 · Executable Financial Reasoning in the FinReason Cup: Program Induction and Rule-Based Audit Verification · [arXiv](https://arxiv.org/abs/2612.49058) · [Wiki 速览](wiki/papers/digests/2612.49058.md) — 提出一个无需语言模型预测的金融推理管道，用程序归纳和规则审计求解模板生成基准，并在FinReason Cup中取得高排名，同时揭示巧合拟合问题。
+
+</details>
 
 ### 2026-12-31 · 新增 2 篇 · 精选 0 篇
 
@@ -112,17 +126,9 @@ PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智�
 
 </details>
 
-### 2026-12-17 · 新增 1 篇 · 精选 0 篇
-
-[日报](raw/daily/2026-12-17.md)
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | Quantum Range Query for Spatial--Temporal--Semantic Trajectory Data with LLM-Enriched Place Summaries · [arXiv](https://arxiv.org/abs/2612.23792) · [Wiki 速览](wiki/papers/digests/2612.23792.md) | 在四个城市轨迹数据集上，时空查询中位加速31.2倍，108个配置中105个优于经典基线；语义QRQ在83.4%配置中加速，量子优势依赖几何剪枝、查询选择性和索引结构。 |
-
 ## 历史归档
 
-[2026-12](archive/2026-12.md) · [2026-11](archive/2026-11.md) · [2026-10](archive/2026-10.md)
+[2027-01](archive/2027-01.md) · [2026-12](archive/2026-12.md) · [2026-11](archive/2026-11.md) · [2026-10](archive/2026-10.md)
 
 <!-- papers:end -->
 
