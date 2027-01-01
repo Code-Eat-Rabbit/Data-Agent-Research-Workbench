@@ -6,11 +6,11 @@
 
 <!-- papers:start -->
 
-**最近记录 · 2027-01-01**　新增 2 篇
+**最近记录 · 2027-01-02**　新增 2 篇
 
 | 累计收录 | 近 7 天新增 | 精选 ≥ 8 分 | Wiki 知识卡 |
 |---:|---:|---:|---:|
-| 97 | 10 | 40 | 41 |
+| 99 | 8 | 40 | 41 |
 
 ## 研究知识库
 
@@ -29,6 +29,15 @@
 - [Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift](wiki/papers/2612.23811.md)
 
 ## 每日论文更新
+
+### 2027-01-02 · 新增 2 篇 · 精选 0 篇
+
+[日报](raw/daily/2027-01-02.md)
+
+| 评分 | 论文 | 研究结论 |
+|---|---|---|
+| 7 | COAT: Co-Optimizing Agent Trajectory Retrieval · [arXiv](https://arxiv.org/abs/2612.50514) · [Wiki 速览](wiki/papers/digests/2612.50514.md) | 在三个长时程agent基准上，COAT相比无记忆agent的质量提升1.37至5.09倍，并优于六种经验记忆基线。 |
+| 7 | Ontology World Models · [arXiv](https://arxiv.org/abs/2612.50332) · [Wiki 速览](wiki/papers/digests/2612.50332.md) | OWM使智能体的操作边界显式化，为确定智能体能做什么和超出范围提供结构化基础，并支持自动化构建、验证、接地和持续演化。 |
 
 ### 2027-01-01 · 新增 2 篇 · 精选 1 篇
 
@@ -104,25 +113,6 @@ BenchSage自动将自然语言需求转化为可执行且经过验证的AI Agent
 <details><summary>其他论文与未评分条目（1 篇）</summary>
 
 - 4/10 · Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI for Korean Enterprises · [arXiv](https://arxiv.org/abs/2612.37199) · [Wiki 速览](wiki/papers/digests/2612.37199.md) — 韩国KT发布企业级基础模型Mi:dm K 3.0 Pro，支持256K上下文与工具调用，专注韩语复杂任务和智能体能力。
-
-</details>
-
-### 2026-12-18 · 新增 4 篇 · 精选 1 篇
-
-[日报](raw/daily/2026-12-18.md)
-
-**★ 8/10** · PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents · [arXiv](https://arxiv.org/abs/2612.27692) · [Wiki 分析](wiki/papers/2612.27692.md)
-
-PRISM-DS 通过任务画像与技能检索闭环，显著提升数据科学智能体在 DSBench 等基准上的性能。
-
-| 评分 | 论文 | 研究结论 |
-|---|---|---|
-| 7 | AI-Powered Text-to-SQL System for Large Databases · [arXiv](https://arxiv.org/abs/2612.28376) · [Wiki 速览](wiki/papers/digests/2612.28376.md) | 在 50 题评测集上，训练后的 SLM 达到 92% 表选择准确率和 98% 规则合规率，与托管前沿 LLM 基线关键指标持平，训练成本仅约 1-2 美元。 |
-| 6 | Semantics over structure - on the importance of Grounding Concept Embeddings · [arXiv](https://arxiv.org/abs/2612.26993) · [Wiki 速览](wiki/papers/digests/2612.26993.md) | KGE 可重造真实与 scrambled 世界的几何属性，但 KGE 与 LLM 嵌入的对齐依赖于底层图的语义完整性，表明 curated KG 可作为可检查、可编辑的语义层，用于修正 LLM 表征。 |
-
-<details><summary>其他论文与未评分条目（1 篇）</summary>
-
-- 5/10 · An Email-Based Marine Data-Science Agent · [arXiv](https://arxiv.org/abs/2612.26727) · [Wiki 速览](wiki/papers/digests/2612.26727.md) — 通过邮件接口的海洋数据科学智能体在七周试点中处理 143/144 个请求，证明开放数据低风险测试的可行性。
 
 </details>
 
